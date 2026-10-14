@@ -1,1013 +1,752 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080b12">
-  <title>Weblivo — AI Website Builder</title>
-  <meta name="description" content="Create a website with AI using your requirements, templates, reference images, or website links.">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Turn your idea into a website with Weblivo AI.">
+  <title>Weblivo — Build your website with AI</title>
   <style>
     :root {
-      --bg: #080b12;
-      --panel: #101622;
-      --panel2: #151e2d;
-      --border: #263246;
-      --text: #f2f6ff;
-      --muted: #9aa8bc;
-      --accent: #00d9ff;
-      --accent2: #7774ff;
-      --success: #54e6a1;
-      --danger: #ff6c82;
-      --radius: 17px;
+      color-scheme: dark;
+      --bg: #000000;
+      --surface: #090909;
+      --surface-2: #101010;
+      --surface-3: #171717;
+      --border: #292929;
+      --border-strong: #414141;
+      --text: #f6f6f6;
+      --muted: #929292;
+      --muted-2: #696969;
+      --accent: #d4ff73;
+      --accent-ink: #101500;
+      --danger: #ff8181;
+      --success: #a8f0b4;
+      --radius: 20px;
+      --shadow: 0 30px 100px rgba(0,0,0,.48);
     }
 
     * { box-sizing: border-box; }
-
+    html { scroll-behavior: smooth; }
     body {
-      margin: 0;
       min-height: 100vh;
-      background:
-        radial-gradient(ellipse at 15% 0%, rgba(0,217,255,.10), transparent 38%),
-        radial-gradient(ellipse at 90% 15%, rgba(119,116,255,.11), transparent 35%),
-        var(--bg);
+      margin: 0;
+      background: var(--bg);
       color: var(--text);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
-
     button, input, textarea, select { font: inherit; }
     button { cursor: pointer; }
-    button:disabled { cursor: not-allowed; opacity: .55; }
+    button:disabled { cursor: not-allowed; opacity: .56; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .hidden { display: none !important; }
 
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 18px;
-      padding: 17px clamp(16px, 5vw, 70px);
-      background: rgba(8,11,18,.84);
-      border-bottom: 1px solid rgba(255,255,255,.07);
-      backdrop-filter: blur(16px);
+      min-height: 76px;
+      padding: 15px clamp(20px, 5vw, 76px);
+      background: rgba(0,0,0,.82);
+      border-bottom: 1px solid rgba(255,255,255,.075);
+      backdrop-filter: blur(18px);
     }
-
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 850;
-      font-size: 23px;
-      letter-spacing: -.8px;
-    }
-
-    .brand-icon {
-      display: grid;
-      place-items: center;
-      width: 39px;
-      height: 39px;
-      border-radius: 12px;
-      color: #041016;
-      background: linear-gradient(135deg, var(--accent), #8af1ff);
-      box-shadow: 0 0 28px rgba(0,217,255,.16);
-    }
-
-    .brand-icon svg { width: 23px; height: 23px; }
-
-    .top-status {
-      color: var(--muted);
-      font-size: 13px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--success);
-      box-shadow: 0 0 12px rgba(84,230,161,.5);
-    }
-
-    .hero {
-      text-align: center;
-      max-width: 850px;
-      margin: 48px auto 28px;
-      padding: 0 18px;
-    }
-
-    .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 7px 12px;
-      border: 1px solid rgba(0,217,255,.23);
-      border-radius: 100px;
-      background: rgba(0,217,255,.06);
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 750;
-      letter-spacing: .7px;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      font-size: clamp(35px, 6vw, 61px);
-      line-height: 1.08;
-      letter-spacing: -2.5px;
-      margin: 20px 0 14px;
-    }
-
-    .gradient-text {
-      background: linear-gradient(100deg, var(--accent), #a9a0ff);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 16px;
-      line-height: 1.7;
-      max-width: 650px;
-      margin: 0 auto;
-    }
-
-    .app {
-      width: min(1100px, calc(100% - 32px));
-      margin: 0 auto 65px;
-    }
-
-    .stepper {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 23px;
-    }
-
-    .step-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 15px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: rgba(16,22,34,.7);
-      min-width: 0;
-    }
-
-    .step-number {
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      width: 35px;
-      height: 35px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-weight: 800;
-    }
-
-    .step-item.active {
-      border-color: rgba(0,217,255,.55);
-      background: rgba(0,217,255,.07);
-    }
-
-    .step-item.active .step-number,
-    .step-item.complete .step-number {
-      background: var(--accent);
-      color: #041016;
-      border-color: var(--accent);
-    }
-
-    .step-label { font-weight: 750; font-size: 13px; }
-    .step-sub { color: var(--muted); font-size: 11px; margin-top: 4px; }
-
-    .workspace {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 270px;
-      align-items: start;
-      gap: 20px;
-    }
-
-    .main-card, .side-card {
-      background: rgba(16,22,34,.94);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-
-    .card-head {
-      padding: 24px 25px 19px;
-      border-bottom: 1px solid rgba(255,255,255,.06);
-    }
-
-    .card-head h2 { font-size: 22px; margin: 0 0 8px; letter-spacing: -.5px; }
-    .card-head p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
-
-    .card-body { padding: 25px; }
-    .step-panel { display: none; }
-    .step-panel.active { display: block; animation: appear .2s ease; }
-
-    @keyframes appear {
-      from { opacity: 0; transform: translateY(5px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .field { margin-bottom: 22px; }
-    .field:last-child { margin-bottom: 0; }
-
-    label, .field-title {
-      display: block;
-      margin-bottom: 9px;
-      font-size: 13px;
-      font-weight: 750;
-    }
-
-    .optional {
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 500;
-      margin-left: 5px;
-    }
-
-    input[type="text"], input[type="email"], input[type="url"],
-    textarea, select {
-      display: block;
-      width: 100%;
-      min-height: 46px;
-      padding: 12px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      outline: none;
-      background: #0b111c;
+      gap: 11px;
+      padding: 0;
+      border: 0;
+      background: transparent;
       color: var(--text);
-      transition: border .18s, box-shadow .18s;
+      font-size: 22px;
+      font-weight: 850;
+      letter-spacing: -1px;
     }
-
-    textarea { min-height: 112px; resize: vertical; line-height: 1.6; }
-    input:focus, textarea:focus, select:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(0,217,255,.09);
-    }
-
-    input::placeholder, textarea::placeholder { color: #66758b; }
-    .help { color: var(--muted); font-size: 11px; line-height: 1.55; margin-top: 7px; }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
-    .option-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
-    .option-grid.three { grid-template-columns: repeat(3, minmax(0,1fr)); }
-
-    .choice {
-      position: relative;
-      display: block;
-      min-width: 0;
-      margin: 0;
-      cursor: pointer;
-    }
-
-    .choice input {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .choice-content {
-      display: block;
-      height: 100%;
-      padding: 14px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: #0c121e;
-      transition: .18s ease;
-    }
-
-    .choice input:checked + .choice-content {
-      border-color: var(--accent);
-      background: rgba(0,217,255,.07);
-      box-shadow: inset 0 0 0 1px rgba(0,217,255,.12);
-    }
-
-    .choice input:focus-visible + .choice-content { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .choice-title { display: block; font-size: 13px; font-weight: 750; }
-    .choice-desc { display: block; margin-top: 6px; font-size: 11px; color: var(--muted); line-height: 1.5; }
-    .choice-icon { display: block; font-size: 22px; margin-bottom: 10px; }
-
-    .check-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0,1fr));
-      gap: 10px;
-    }
-
-    .check-choice {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #0c121e;
-      cursor: pointer;
-      font-size: 12px;
-      line-height: 1.5;
-      margin: 0;
-    }
-
-    .check-choice:has(input:checked) {
-      border-color: rgba(0,217,255,.65);
-      background: rgba(0,217,255,.055);
-    }
-
-    .check-choice input {
-      margin: 2px 0 0;
-      accent-color: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .color-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-    .color-input {
-      width: 48px;
-      height: 43px;
-      padding: 3px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      background: #0b111c;
-      cursor: pointer;
-    }
-
-    .color-caption { color: var(--muted); font-size: 12px; }
-
-    .conditional {
-      display: none;
-      margin-top: 14px;
-      padding: 17px;
-      border: 1px solid rgba(0,217,255,.2);
-      border-radius: 12px;
-      background: rgba(0,217,255,.035);
-    }
-
-    .conditional.show { display: block; }
-    .conditional .field { margin-bottom: 15px; }
-    .conditional .field:last-child { margin-bottom: 0; }
-
-    .notice {
-      padding: 13px 14px;
-      border: 1px solid rgba(255,190,90,.22);
-      border-radius: 10px;
-      background: rgba(255,190,90,.05);
-      color: #eacb96;
-      font-size: 12px;
-      line-height: 1.6;
-      margin-top: 14px;
-    }
-
-    .template-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0,1fr));
-      gap: 13px;
-    }
-
-    .template-preview {
+    .brand-mark {
       display: grid;
       place-items: center;
-      height: 105px;
-      margin-bottom: 12px;
-      border-radius: 9px;
-      overflow: hidden;
-      background: linear-gradient(135deg,#18253a,#101622);
-      font-size: 27px;
+      width: 37px;
+      height: 37px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #080808;
+      font-size: 21px;
+      font-weight: 950;
+      box-shadow: 0 0 35px rgba(212,255,115,.08);
     }
-
-    .template-preview.store { background: linear-gradient(135deg,#35252b,#18121a); }
-    .template-preview.food { background: linear-gradient(135deg,#493321,#211810); }
-    .template-preview.portfolio { background: linear-gradient(135deg,#22223d,#121222); }
-    .template-preview.blog { background: linear-gradient(135deg,#193d3b,#101e25); }
-    .template-preview.tech { background: linear-gradient(135deg,#073343,#11172b); }
-    .template-preview.luxury { background: linear-gradient(135deg,#463a21,#181712); }
-
-    .upload-area {
-      padding: 28px 16px;
-      border: 1px dashed #41516b;
-      border-radius: 13px;
-      background: #0b111c;
-      text-align: center;
-      cursor: pointer;
+    .topbar-right { display: flex; align-items: center; gap: 12px; }
+    .subtle-link {
+      border: 0;
+      background: transparent;
+      color: #d5d5d5;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 12px;
     }
-
-    .upload-area:hover { border-color: var(--accent); }
-    .upload-area strong { display: block; font-size: 13px; margin-bottom: 7px; }
-    .upload-area span { display: block; color: var(--muted); font-size: 11px; line-height: 1.6; }
-    .upload-area input { display: none; }
-    .file-preview { margin-top: 12px; color: var(--success); font-size: 12px; overflow-wrap: anywhere; }
-
-    .method-fields { display: none; margin-top: 18px; }
-    .method-fields.show { display: block; }
-
-    .actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 19px 25px;
-      border-top: 1px solid rgba(255,255,255,.06);
-      background: rgba(7,11,18,.38);
-    }
+    .subtle-link:hover { color: var(--accent); }
+    .tiny-status { color: var(--muted); font-size: 12px; display: flex; align-items: center; gap: 8px; }
+    .tiny-status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      min-height: 43px;
-      padding: 11px 17px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--panel2);
+      gap: 9px;
+      min-height: 47px;
+      padding: 13px 19px;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      background: #111;
       color: var(--text);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 800;
-      transition: .18s ease;
+      letter-spacing: -.1px;
+      text-decoration: none;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
     }
+    .btn:hover:not(:disabled) { transform: translateY(-2px); border-color: #666; }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .btn-primary:hover:not(:disabled) { background: #e0ff9b; border-color: #e0ff9b; }
+    .btn-quiet { background: transparent; border-color: transparent; color: #bdbdbd; }
+    .btn-quiet:hover:not(:disabled) { background: #111; border-color: #222; }
+    .btn-block { width: 100%; }
+    .btn-small { min-height: 39px; padding: 10px 13px; font-size: 12px; }
+    .arrow { font-size: 17px; line-height: 1; }
 
-    .btn:hover:not(:disabled) { transform: translateY(-1px); border-color: #51617a; }
-    .btn-primary {
-      border-color: transparent;
-      color: #041016;
-      background: linear-gradient(100deg,var(--accent),#83edff);
-    }
-
-    .btn-primary:hover:not(:disabled) { box-shadow: 0 6px 22px rgba(0,217,255,.18); }
-    .btn-secondary { background: transparent; }
-    .btn-wide { width: 100%; }
-
-    .side-card { padding: 20px; }
-    .side-card + .side-card { margin-top: 15px; }
-    .side-title { margin: 0 0 15px; font-size: 14px; }
-    .side-item { display: flex; align-items: flex-start; gap: 10px; margin: 14px 0; }
-    .side-icon {
-      display: grid;
-      place-items: center;
-      width: 30px;
-      height: 30px;
-      flex-shrink: 0;
-      border-radius: 9px;
-      background: rgba(0,217,255,.09);
-      color: var(--accent);
-    }
-
-    .side-item strong { display: block; font-size: 12px; margin: 1px 0 5px; }
-    .side-item p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
-    .mini-pill {
-      display: inline-block;
-      margin-top: 4px;
-      padding: 4px 7px;
-      border-radius: 6px;
-      color: var(--success);
-      background: rgba(84,230,161,.08);
-      font-size: 10px;
-      font-weight: 750;
-    }
-
-    .result { display: none; margin-top: 20px; }
-    .result.show { display: block; }
-    .result-head {
+    .screen { min-height: calc(100vh - 76px); }
+    .landing {
+      position: relative;
       display: flex;
+      justify-content: center;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding: 18px;
-      border: 1px solid var(--border);
-      border-radius: 14px 14px 0 0;
-      background: var(--panel);
-    }
-
-    .result-head h2 { font-size: 16px; margin: 0 0 5px; }
-    .result-head p { color: var(--muted); font-size: 11px; margin: 0; }
-    .result-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    .preview-wrap {
-      height: 650px;
-      background: white;
-      border: 1px solid var(--border);
-      border-top: 0;
-      border-radius: 0 0 14px 14px;
+      min-height: min(790px, calc(100vh - 76px));
+      padding: 74px 22px 100px;
       overflow: hidden;
+      isolation: isolate;
     }
-
-    #previewFrame { width: 100%; height: 100%; border: 0; background: white; }
-    .error-box, .loading-box {
-      display: none;
-      padding: 15px;
-      margin-top: 14px;
-      border-radius: 10px;
-      font-size: 12px;
-      line-height: 1.6;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
+    .landing::before {
+      position: absolute;
+      content: "";
+      z-index: -1;
+      width: min(760px, 95vw);
+      aspect-ratio: 1;
+      top: -25%;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,.065), rgba(212,255,115,.022) 25%, transparent 68%);
+      filter: blur(15px);
+      pointer-events: none;
     }
-
-    .error-box.show { display: block; color: #ffb7c2; border: 1px solid rgba(255,108,130,.25); background: rgba(255,108,130,.07); }
-    .loading-box.show { display: block; color: var(--accent); border: 1px solid rgba(0,217,255,.22); background: rgba(0,217,255,.05); }
-
-    .footer {
-      padding: 22px 15px;
-      border-top: 1px solid rgba(255,255,255,.06);
-      color: var(--muted);
-      text-align: center;
+    .hero-content { max-width: 920px; text-align: center; position: relative; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 12px;
+      border: 1px solid #292929;
+      border-radius: 999px;
+      color: #d4d4d4;
+      background: rgba(255,255,255,.025);
       font-size: 11px;
-      line-height: 1.7;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
     }
-
-    @media (max-width: 850px) {
-      .workspace { grid-template-columns: 1fr; }
-      .sidebar { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
-      .side-card + .side-card { margin-top: 0; }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px rgba(212,255,115,.4); }
+    .hero-title {
+      margin: 27px 0 19px;
+      font-size: clamp(48px, 8vw, 94px);
+      letter-spacing: -.075em;
+      line-height: .99;
+      font-weight: 770;
     }
+    .hero-title span { color: var(--accent); }
+    .hero-description { max-width: 600px; margin: 0 auto; color: #979797; font-size: clamp(15px, 1.8vw, 18px); line-height: 1.8; }
+    .hero-actions { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 11px; margin-top: 34px; }
+    .hero-actions .btn { min-height: 55px; padding: 16px 23px; border-radius: 14px; font-size: 14px; }
+    .hero-note { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 17px; color: #727272; font-size: 11px; }
+    .hero-note span { color: var(--accent); }
+    .hero-preview {
+      width: min(770px, 100%);
+      margin: 67px auto 0;
+      padding: 12px;
+      border: 1px solid #292929;
+      border-radius: 19px;
+      background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.006));
+      box-shadow: 0 25px 100px rgba(0,0,0,.65);
+      transform: perspective(1200px) rotateX(3deg);
+    }
+    .preview-chrome { display: flex; align-items: center; gap: 6px; height: 24px; padding: 0 4px 10px; }
+    .chrome-dot { width: 7px; height: 7px; background: #4b4b4b; border-radius: 50%; }
+    .preview-screen { min-height: 150px; border: 1px solid #262626; border-radius: 10px; background: #080808; padding: 22px; display: grid; grid-template-columns: 1fr .75fr; gap: 25px; align-items: center; text-align: left; overflow: hidden; }
+    .preview-lines { display: grid; gap: 10px; }
+    .preview-line { height: 7px; width: 63%; background: #262626; border-radius: 5px; }
+    .preview-line.big { width: 91%; height: 14px; background: #f0f0f0; }
+    .preview-line.accent { width: 40%; height: 23px; margin-top: 4px; background: var(--accent); border-radius: 6px; }
+    .preview-art { min-height: 104px; border: 1px solid #303030; border-radius: 9px; background: radial-gradient(circle at 70% 20%, #313a22, #151515 43%, #0a0a0a 75%); position: relative; overflow: hidden; }
+    .preview-art::after { content: "W"; position: absolute; right: 22px; bottom: -30px; font-size: 125px; line-height: 1; font-weight: 900; letter-spacing: -15px; color: rgba(212,255,115,.22); }
+    .hero-bottom { margin-top: 30px; color: #575757; font-size: 10px; letter-spacing: 1.7px; text-transform: uppercase; }
 
-    @media (max-width: 600px) {
-      .topbar { padding: 13px 16px; }
+    .auth-wrap { display: grid; place-items: center; padding: 62px 18px 90px; }
+    .auth-card { width: min(455px, 100%); padding: clamp(24px, 5vw, 38px); background: linear-gradient(150deg, #101010, #050505 80%); border: 1px solid #292929; border-radius: 23px; box-shadow: var(--shadow); }
+    .back-link { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 26px; padding: 0; border: 0; color: var(--muted); background: transparent; font-size: 12px; font-weight: 700; }
+    .auth-icon { display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 22px; border-radius: 15px; background: var(--accent); color: #080808; font-size: 24px; font-weight: 900; }
+    .auth-card h1 { margin: 0; font-size: 31px; letter-spacing: -1.5px; }
+    .auth-card > p { margin: 10px 0 27px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 24px; padding: 4px; border: 1px solid #252525; border-radius: 12px; background: #050505; }
+    .auth-tab { min-height: 39px; border: 0; border-radius: 8px; color: #777; background: transparent; font-size: 12px; font-weight: 800; }
+    .auth-tab.active { color: var(--text); background: #1a1a1a; box-shadow: inset 0 0 0 1px #2d2d2d; }
+    .field { margin-bottom: 19px; }
+    .field:last-child { margin-bottom: 0; }
+    label, .field-label { display: block; margin: 0 0 9px; color: #e5e5e5; font-size: 12px; font-weight: 750; }
+    .input, .textarea, .select {
+      display: block; width: 100%; min-height: 50px; padding: 14px 15px;
+      border: 1px solid #303030; border-radius: 11px; background: #050505; color: var(--text);
+      outline: none; transition: border .18s, box-shadow .18s;
+    }
+    .textarea { min-height: 135px; resize: vertical; line-height: 1.65; }
+    .input:focus, .textarea:focus, .select:focus { border-color: #a1bf64; box-shadow: 0 0 0 3px rgba(212,255,115,.07); }
+    .input::placeholder, .textarea::placeholder { color: #565656; }
+    .helper { margin-top: 8px; color: #737373; font-size: 11px; line-height: 1.6; }
+    .auth-separator { display: flex; align-items: center; gap: 12px; margin: 20px 0; color: #666; font-size: 10px; }
+    .auth-separator::before, .auth-separator::after { content: ""; flex: 1; height: 1px; background: #252525; }
+    .prototype-note { padding: 12px 13px; margin-top: 15px; border: 1px solid #383825; border-radius: 10px; background: rgba(212,255,115,.04); color: #b6b6a2; font-size: 11px; line-height: 1.6; }
+    .inline-message { display: none; margin: 0 0 15px; padding: 12px 13px; border: 1px solid #463d23; border-radius: 10px; color: #ebd79e; background: #151107; font-size: 12px; line-height: 1.6; }
+    .inline-message.show { display: block; }
+
+    .builder-wrap { width: min(1060px, calc(100% - 32px)); margin: 0 auto; padding: 38px 0 85px; }
+    .builder-heading { max-width: 720px; margin: 0 auto 29px; text-align: center; }
+    .builder-heading .eyebrow { margin-bottom: 17px; }
+    .builder-heading h1 { margin: 0; font-size: clamp(30px, 5vw, 47px); letter-spacing: -.06em; line-height: 1.07; }
+    .builder-heading p { margin: 13px auto 0; color: var(--muted); font-size: 13px; line-height: 1.8; max-width: 560px; }
+    .progress-shell { width: min(640px, 100%); margin: 0 auto 30px; }
+    .progress-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #8b8b8b; font-size: 11px; margin-bottom: 11px; }
+    .progress-top strong { color: #d8d8d8; font-weight: 750; }
+    .progress-track { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+    .progress-segment { height: 3px; border-radius: 99px; background: #242424; transition: background .2s; }
+    .progress-segment.done { background: var(--accent); }
+    .wizard-card { width: min(780px, 100%); margin: 0 auto; overflow: hidden; border: 1px solid #292929; border-radius: 22px; background: #080808; box-shadow: var(--shadow); }
+    .wizard-head { padding: clamp(24px, 5vw, 40px) clamp(22px, 5vw, 43px) 19px; }
+    .step-kicker { margin-bottom: 12px; color: var(--accent); font-size: 10px; font-weight: 850; letter-spacing: 1.5px; text-transform: uppercase; }
+    .wizard-head h2 { margin: 0; font-size: clamp(26px, 4.2vw, 38px); line-height: 1.12; letter-spacing: -.055em; }
+    .wizard-head p { margin: 12px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .wizard-body { padding: 8px clamp(22px, 5vw, 43px) 35px; min-height: 250px; }
+    .wizard-step { display: none; animation: rise .22s ease; }
+    .wizard-step.active { display: block; }
+    @keyframes rise { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+    .wizard-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px clamp(22px, 5vw, 43px); border-top: 1px solid #202020; background: #060606; }
+    .footer-hint { color: #707070; font-size: 11px; line-height: 1.5; }
+    .wizard-actions { display: flex; justify-content: flex-end; gap: 9px; }
+    .category-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+    .select-card { position: relative; display: block; min-width: 0; cursor: pointer; }
+    .select-card input { position: absolute; opacity: 0; pointer-events: none; }
+    .select-card-inner { height: 100%; min-height: 123px; padding: 16px; border: 1px solid #292929; border-radius: 14px; background: #0b0b0b; transition: border .18s, background .18s, transform .18s; }
+    .select-card:hover .select-card-inner { border-color: #555; transform: translateY(-1px); }
+    .select-card input:checked + .select-card-inner { border-color: var(--accent); background: rgba(212,255,115,.055); box-shadow: inset 0 0 0 1px rgba(212,255,115,.1); }
+    .select-card input:focus-visible + .select-card-inner { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .card-emoji { display: block; margin-bottom: 15px; font-size: 22px; }
+    .card-title { display: block; font-size: 12px; font-weight: 800; line-height: 1.4; }
+    .card-description { display: block; margin-top: 6px; color: #828282; font-size: 10px; line-height: 1.55; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .check-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
+    .check-item { display: flex; align-items: flex-start; gap: 10px; min-height: 46px; padding: 12px; border: 1px solid #282828; border-radius: 11px; background: #0a0a0a; color: #d0d0d0; font-size: 11px; line-height: 1.45; cursor: pointer; }
+    .check-item:has(input:checked) { border-color: #778b4b; background: rgba(212,255,115,.045); }
+    .check-item input { margin: 2px 0 0; accent-color: var(--accent); }
+    .subheading { margin: 23px 0 11px; font-size: 12px; font-weight: 800; }
+    .template-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+    .template-card .select-card-inner { padding: 9px; min-height: auto; }
+    .template-art { display: flex; align-items: flex-end; height: 98px; padding: 10px; margin-bottom: 12px; border: 1px solid #333; border-radius: 9px; overflow: hidden; background: linear-gradient(140deg,#202020,#080808); }
+    .template-art::before { content: ""; width: 50%; height: 40%; border: 1px solid rgba(255,255,255,.4); border-radius: 3px; box-shadow: 14px -16px 0 -1px rgba(255,255,255,.04), 29px -28px 0 -1px rgba(255,255,255,.025); }
+    .template-art.minimal { background: linear-gradient(140deg,#272727,#050505 70%); }
+    .template-art.bold { background: linear-gradient(140deg,#34401f,#11140c 72%); }
+    .template-art.editorial { background: linear-gradient(140deg,#3b3029,#100e0c 72%); }
+    .template-art.luxury { background: linear-gradient(140deg,#3b3326,#13110d 72%); }
+    .template-art.tech { background: linear-gradient(140deg,#25283a,#09090c 72%); }
+    .template-art.playful { background: linear-gradient(140deg,#3a2540,#100911 72%); }
+    .method-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 9px; margin-bottom: 20px; }
+    .method-grid .select-card-inner { min-height: 95px; padding: 13px; }
+    .conditional { display: none; margin-top: 14px; padding: 16px; border: 1px solid #2e2e2e; border-radius: 13px; background: #0b0b0b; }
+    .conditional.show { display: block; }
+    .upload-box { display: block; padding: 22px 14px; border: 1px dashed #444; border-radius: 12px; text-align: center; cursor: pointer; background: #050505; }
+    .upload-box:hover { border-color: var(--accent); }
+    .upload-box strong { display: block; margin: 8px 0 5px; font-size: 12px; }
+    .upload-box small { color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .upload-box input { display: none; }
+    .file-info { margin-top: 10px; color: var(--success); font-size: 11px; overflow-wrap: anywhere; }
+    .notice { margin-top: 12px; padding: 12px 13px; border: 1px solid #3c3828; border-radius: 10px; background: rgba(212,255,115,.025); color: #b8b39d; font-size: 11px; line-height: 1.65; }
+    .mini-note { color: #717171; font-size: 10px; line-height: 1.6; margin-top: 8px; }
+    .error-box, .loading-box { display: none; width: min(780px, 100%); margin: 15px auto 0; padding: 14px 16px; border-radius: 11px; font-size: 12px; line-height: 1.65; overflow-wrap: anywhere; white-space: pre-wrap; }
+    .error-box.show { display: block; border: 1px solid #643434; color: #ffbcbc; background: #160808; }
+    .loading-box.show { display: block; border: 1px solid #3e482c; color: var(--accent); background: #0b0e05; }
+
+    .result-wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 40px 0 85px; }
+    .result-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 21px; }
+    .result-top h1 { margin: 0; font-size: clamp(30px, 5vw, 48px); letter-spacing: -.06em; }
+    .result-top p { margin: 10px 0 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .result-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+    .preview-shell { overflow: hidden; border: 1px solid #292929; border-radius: 17px; background: #fff; }
+    .browser-bar { display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 13px; background: #101010; border-bottom: 1px solid #2a2a2a; }
+    .browser-bar .chrome-dot { width: 8px; height: 8px; }
+    .browser-address { width: min(400px, 70%); margin: 0 auto; padding: 4px 12px; border: 1px solid #292929; border-radius: 6px; color: #7b7b7b; text-align: center; font-size: 9px; }
+    .preview-wrap { height: min(740px, 78vh); min-height: 420px; }
+    #previewFrame { width: 100%; height: 100%; border: 0; background: #fff; }
+    .launch-card { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 25px; margin-top: 20px; padding: clamp(22px, 4vw, 36px); border: 1px solid #34382a; border-radius: 18px; background: linear-gradient(125deg, rgba(212,255,115,.07), #090909 55%); }
+    .launch-kicker { color: var(--accent); font-size: 10px; letter-spacing: 1.5px; font-weight: 850; text-transform: uppercase; }
+    .launch-card h2 { margin: 10px 0 9px; font-size: clamp(24px, 4vw, 34px); letter-spacing: -.05em; }
+    .launch-card p { max-width: 650px; margin: 0; color: #929292; font-size: 12px; line-height: 1.75; }
+    .price-box { min-width: 190px; text-align: center; }
+    .price { display: block; font-size: 43px; font-weight: 850; letter-spacing: -2px; }
+    .price small { color: #777; font-size: 11px; font-weight: 600; letter-spacing: 0; }
+    .price-box .btn { margin-top: 10px; white-space: nowrap; }
+    .result-footnote { margin-top: 13px; color: #686868; font-size: 10px; line-height: 1.7; }
+    .footer { padding: 24px 18px 34px; border-top: 1px solid #191919; color: #626262; text-align: center; font-size: 10px; line-height: 1.8; }
+
+    .modal-backdrop { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; padding: 20px; background: rgba(0,0,0,.78); backdrop-filter: blur(9px); }
+    .modal-backdrop.show { display: grid; }
+    .modal { width: min(440px, 100%); padding: 27px; border: 1px solid #303030; border-radius: 18px; background: #0c0c0c; box-shadow: var(--shadow); }
+    .modal-mark { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 18px; border-radius: 13px; background: rgba(212,255,115,.12); color: var(--accent); font-size: 20px; }
+    .modal h2 { margin: 0; font-size: 23px; letter-spacing: -.8px; }
+    .modal p { margin: 12px 0 22px; color: #999; font-size: 12px; line-height: 1.75; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 9px; flex-wrap: wrap; }
+
+    @media (max-width: 760px) {
+      .topbar { min-height: 66px; padding: 12px 17px; }
       .brand { font-size: 20px; }
-      .top-status { font-size: 10px; }
-      .hero { margin-top: 35px; }
-      h1 { letter-spacing: -1.6px; }
-      .stepper { gap: 6px; }
-      .step-item { padding: 9px 7px; gap: 7px; flex-direction: column; align-items: flex-start; }
-      .step-number { width: 29px; height: 29px; font-size: 12px; }
-      .step-label { font-size: 11px; }
-      .step-sub { display: none; }
-      .card-head, .card-body { padding: 19px; }
-      .actions { padding: 15px 19px; }
-      .grid-2, .option-grid, .option-grid.three, .check-grid, .template-grid { grid-template-columns: 1fr; }
-      .sidebar { grid-template-columns: 1fr; }
-      .preview-wrap { height: 500px; }
-      .result-head { align-items: flex-start; }
+      .brand-mark { width: 34px; height: 34px; }
+      .tiny-status { display: none; }
+      .landing { min-height: auto; padding: 75px 18px 70px; }
+      .hero-title { letter-spacing: -.065em; }
+      .hero-preview { margin-top: 49px; }
+      .preview-screen { min-height: 126px; padding: 13px; gap: 12px; }
+      .preview-art { min-height: 88px; }
+      .hero-bottom { line-height: 1.7; }
+      .builder-wrap { padding-top: 29px; }
+      .category-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .template-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .result-top { display: block; }
+      .result-controls { margin-top: 17px; }
+      .launch-card { grid-template-columns: 1fr; }
+      .price-box { text-align: left; }
+      .price-box .btn { width: 100%; }
+    }
+    @media (max-width: 480px) {
+      .subtle-link { padding: 8px 4px; font-size: 12px; }
+      .topbar-right .btn { min-height: 38px; padding: 9px 12px; font-size: 11px; }
+      .hero-title { font-size: clamp(43px, 13vw, 60px); }
+      .hero-description { font-size: 14px; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; }
+      .hero-actions .btn { width: 100%; }
+      .auth-wrap { padding-top: 35px; }
+      .wizard-head { padding: 25px 20px 16px; }
+      .wizard-body { padding: 8px 20px 28px; }
+      .wizard-footer { padding: 15px 20px; }
+      .category-grid { gap: 8px; }
+      .select-card-inner { padding: 13px; min-height: 112px; }
+      .card-emoji { margin-bottom: 11px; }
+      .two-col, .check-grid, .method-grid { grid-template-columns: 1fr; }
+      .template-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .template-art { height: 77px; }
+      .wizard-footer .btn { padding: 11px 12px; }
+      .footer-hint { max-width: 95px; }
+      .preview-wrap { min-height: 390px; height: 65vh; }
+      .modal-actions { display: grid; grid-template-columns: 1fr; }
+      .modal-actions .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#" aria-label="Weblivo home">
-      <span class="brand-icon">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M4 17.5 8.3 6l3.7 8 3.7-8L20 17.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </span>
-      Weblivo
-    </a>
-    <div class="top-status"><span class="status-dot"></span> AI Website Builder</div>
+    <button class="brand" id="homeButton" type="button" aria-label="Weblivo home">
+      <span class="brand-mark">W</span><span>weblivo</span>
+    </button>
+    <div class="topbar-right">
+      <span class="tiny-status">AI website studio</span>
+      <button class="subtle-link" id="headerLogin" type="button">Log in</button>
+      <button class="btn btn-primary btn-small" id="headerStart" type="button">Start building <span class="arrow">↗</span></button>
+    </div>
   </header>
 
-  <section class="hero">
-    <div class="eyebrow">✦ Your idea, your website</div>
-    <h1>Build your website<br><span class="gradient-text">the way you imagine.</span></h1>
-    <p>Tell us what you need, choose how it should look, and let AI create your website. Start with your idea — not a template.</p>
-  </section>
+  <main>
+    <!-- Landing page -->
+    <section id="landingScreen" class="screen landing">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> Your idea deserves a website</div>
+        <h1 class="hero-title">Start building<br><span>your website.</span></h1>
+        <p class="hero-description">From the first idea to a design that feels like you. Tell Weblivo what you imagine and let AI help turn it into a real website.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="startBuildingButton" type="button">Start building your website <span class="arrow">↗</span></button>
+          <button class="btn" id="howItWorksButton" type="button">See how it works <span class="arrow">↓</span></button>
+        </div>
+        <div class="hero-note"><span>✦</span> No coding required · Preview before you publish</div>
+        <div class="hero-preview" aria-label="Illustrative website editor preview">
+          <div class="preview-chrome"><span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-dot"></span></div>
+          <div class="preview-screen">
+            <div class="preview-lines"><div class="preview-line" style="width:28%"></div><div class="preview-line big"></div><div class="preview-line big" style="width:73%"></div><div class="preview-line" style="width:82%"></div><div class="preview-line accent"></div></div>
+            <div class="preview-art"></div>
+          </div>
+        </div>
+        <div class="hero-bottom">Your idea&nbsp; · &nbsp;Your style&nbsp; · &nbsp;Your website</div>
+      </div>
+    </section>
 
-  <main class="app">
-    <nav class="stepper" aria-label="Website setup progress">
-      <div class="step-item active" data-step-indicator="1">
-        <span class="step-number">1</span>
-        <div><div class="step-label">Requirements</div><div class="step-sub">Tell us your idea</div></div>
+    <!-- Sign up / login UI. Real auth is intentionally not simulated. -->
+    <section id="authScreen" class="screen auth-wrap hidden">
+      <div class="auth-card">
+        <button type="button" class="back-link" id="authBack">← Back to home</button>
+        <div class="auth-icon">W</div>
+        <h1 id="authTitle">Create your account</h1>
+        <p id="authSubtitle">Start a new project and shape your website, one step at a time.</p>
+        <div class="auth-tabs" role="tablist" aria-label="Account mode">
+          <button type="button" id="signupTab" class="auth-tab active" role="tab" aria-selected="true">Sign up</button>
+          <button type="button" id="loginTab" class="auth-tab" role="tab" aria-selected="false">Log in</button>
+        </div>
+        <div id="authMessage" class="inline-message" role="status"></div>
+        <form id="authForm" novalidate>
+          <div class="field" id="authNameField">
+            <label for="authName">Your name</label>
+            <input class="input" id="authName" name="name" type="text" autocomplete="name" placeholder="What should we call you?" maxlength="100">
+          </div>
+          <div class="field">
+            <label for="authEmail">Email address</label>
+            <input class="input" id="authEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          </div>
+          <div class="field">
+            <label for="authPassword">Password</label>
+            <input class="input" id="authPassword" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required>
+          </div>
+          <button class="btn btn-primary btn-block" id="authSubmit" type="submit">Create account <span class="arrow">→</span></button>
+        </form>
+        <div class="prototype-note"><strong>Preview stage:</strong> real account creation and login have not been connected yet. No password will be saved. You can safely explore the builder in preview mode below.</div>
+        <div class="auth-separator">OR</div>
+        <button type="button" id="guestButton" class="btn btn-block">Continue in preview mode <span class="arrow">→</span></button>
       </div>
-      <div class="step-item" data-step-indicator="2">
-        <span class="step-number">2</span>
-        <div><div class="step-label">Setup</div><div class="step-sub">Domain and admin</div></div>
-      </div>
-      <div class="step-item" data-step-indicator="3">
-        <span class="step-number">3</span>
-        <div><div class="step-label">Design & Create</div><div class="step-sub">Choose a design method</div></div>
-      </div>
-    </nav>
+    </section>
 
-    <div class="workspace">
-      <section class="main-card">
-        <div class="card-head">
-          <h2 id="panelTitle">Tell us about your website</h2>
-          <p id="panelDescription">The more details you provide, the better the AI can understand your idea.</p>
+    <!-- Step-by-step website setup -->
+    <section id="builderScreen" class="screen hidden">
+      <div class="builder-wrap">
+        <div class="builder-heading">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Let's make something great</div>
+          <h1 id="builderMainTitle">First, give your idea a name.</h1>
+          <p>Just one step at a time. You can go back and change any answer before your website is generated.</p>
         </div>
 
-        <form id="websiteForm">
-          <section class="step-panel active" data-step="1">
-            <div class="card-body">
-              <div class="field">
-                <label for="businessName">Website or business name *</label>
-                <input id="businessName" name="businessName" type="text" placeholder="e.g. Nova Fashion, Rayyan Portfolio" required maxlength="100">
-              </div>
+        <div class="progress-shell" aria-label="Website setup progress">
+          <div class="progress-top"><span id="progressLabel">STEP 1 OF 6</span><strong id="progressPercent">17% complete</strong></div>
+          <div class="progress-track" id="progressTrack">
+            <span class="progress-segment done"></span><span class="progress-segment"></span><span class="progress-segment"></span><span class="progress-segment"></span><span class="progress-segment"></span><span class="progress-segment"></span>
+          </div>
+        </div>
 
+        <form id="websiteForm" class="wizard-card" novalidate>
+          <div class="wizard-head">
+            <div class="step-kicker" id="stepKicker">STEP 01 / THE NAME</div>
+            <h2 id="questionTitle">What is your website called?</h2>
+            <p id="questionDescription">Every great website starts with a name. You can always update it later.</p>
+          </div>
+          <div class="wizard-body">
+            <section class="wizard-step active" data-step="1">
               <div class="field">
-                <span class="field-title">What kind of website do you need? *</span>
-                <div class="option-grid">
-                  <label class="choice">
-                    <input type="radio" name="websiteType" value="Business website" required>
-                    <span class="choice-content"><span class="choice-icon">🏢</span><span class="choice-title">Business</span><span class="choice-desc">Company, agency or local business</span></span>
-                  </label>
-                  <label class="choice">
-                    <input type="radio" name="websiteType" value="E-commerce online store">
-                    <span class="choice-content"><span class="choice-icon">🛍️</span><span class="choice-title">Online Store</span><span class="choice-desc">Products, shopping cart and orders</span></span>
-                  </label>
-                  <label class="choice">
-                    <input type="radio" name="websiteType" value="Restaurant website">
-                    <span class="choice-content"><span class="choice-icon">🍽️</span><span class="choice-title">Restaurant</span><span class="choice-desc">Menu, reservations and location</span></span>
-                  </label>
-                  <label class="choice">
-                    <input type="radio" name="websiteType" value="Portfolio website">
-                    <span class="choice-content"><span class="choice-icon">🎨</span><span class="choice-title">Portfolio</span><span class="choice-desc">Showcase your work and skills</span></span>
-                  </label>
-                  <label class="choice">
-                    <input type="radio" name="websiteType" value="Blog website">
-                    <span class="choice-content"><span class="choice-icon">✍️</span><span class="choice-title">Blog / Magazine</span><span class="choice-desc">Articles, stories and news</span></span>
-                  </label>
-                  <label class="choice">
-                    <input type="radio" name="websiteType" value="Custom website">
-                    <span class="choice-content"><span class="choice-icon">⚡</span><span class="choice-title">Something Else</span><span class="choice-desc">Tell us about your own idea</span></span>
-                  </label>
+                <label for="businessName">Website name</label>
+                <input class="input" id="businessName" name="businessName" type="text" maxlength="100" autocomplete="off" placeholder="e.g. Nova Studio, Rayyan's Store">
+                <div class="helper">Your name will help the AI shape the brand, headings and website copy.</div>
+              </div>
+            </section>
+
+            <section class="wizard-step" data-step="2">
+              <div class="field">
+                <span class="field-label">What kind of website are you building?</span>
+                <div class="category-grid">
+                  <label class="select-card"><input type="radio" name="websiteType" value="Business website"><span class="select-card-inner"><span class="card-emoji">▦</span><span class="card-title">Business</span><span class="card-description">Company, agency or local service</span></span></label>
+                  <label class="select-card"><input type="radio" name="websiteType" value="E-commerce online store"><span class="select-card-inner"><span class="card-emoji">◇</span><span class="card-title">Online store</span><span class="card-description">Products, collections and shopping</span></span></label>
+                  <label class="select-card"><input type="radio" name="websiteType" value="Portfolio website"><span class="select-card-inner"><span class="card-emoji">✳</span><span class="card-title">Portfolio</span><span class="card-description">Showcase your work and skills</span></span></label>
+                  <label class="select-card"><input type="radio" name="websiteType" value="Restaurant website"><span class="select-card-inner"><span class="card-emoji">⌁</span><span class="card-title">Food & restaurant</span><span class="card-description">Menu, location and reservations</span></span></label>
+                  <label class="select-card"><input type="radio" name="websiteType" value="Blog or magazine website"><span class="select-card-inner"><span class="card-emoji">≡</span><span class="card-title">Blog / magazine</span><span class="card-description">Stories, articles and news</span></span></label>
+                  <label class="select-card"><input type="radio" name="websiteType" value="SaaS or technology website"><span class="select-card-inner"><span class="card-emoji">⌘</span><span class="card-title">App / technology</span><span class="card-description">Software, startup or web app</span></span></label>
+                  <label class="select-card"><input type="radio" name="websiteType" value="Education website"><span class="select-card-inner"><span class="card-emoji">▤</span><span class="card-title">Education</span><span class="card-description">Courses, classes or learning</span></span></label>
+                  <label class="select-card"><input type="radio" name="websiteType" value="Community website"><span class="select-card-inner"><span class="card-emoji">◎</span><span class="card-title">Community</span><span class="card-description">Members, events or groups</span></span></label>
+                  <label class="select-card"><input type="radio" name="websiteType" value="Custom website"><span class="select-card-inner"><span class="card-emoji">✦</span><span class="card-title">Something else</span><span class="card-description">A different idea you have in mind</span></span></label>
                 </div>
               </div>
+            </section>
 
+            <section class="wizard-step" data-step="3">
               <div class="field">
-                <label for="description">Describe the website you want *</label>
-                <textarea id="description" name="description" required minlength="10" placeholder="Explain what the website is for, who will use it, what it should look like, and what visitors should be able to do..."></textarea>
-                <div class="help">Example: I need a modern clothing store with product pages, size and color options, a shopping cart and a contact page.</div>
+                <label for="description">Describe your idea</label>
+                <textarea class="textarea" id="description" name="description" minlength="10" placeholder="What is your website for? Who is it for? What should people be able to do? Describe it in your own words..."></textarea>
+                <div class="helper">Don't worry about technical terms. Explain it as if you were describing the website to a person.</div>
               </div>
-
               <div class="field">
-                <span class="field-title">Which pages do you need? *</span>
+                <label for="designNotes">Anything special in your mind? <span style="color:#777;font-weight:500">Optional</span></label>
+                <input class="input" id="designNotes" type="text" maxlength="1200" placeholder="e.g. clean layout, large product photos, smooth animations">
+              </div>
+            </section>
+
+            <section class="wizard-step" data-step="4">
+              <div class="field">
+                <span class="field-label">Which pages should it have?</span>
                 <div class="check-grid">
-                  <label class="check-choice"><input type="checkbox" name="pages" value="Home" checked> Home</label>
-                  <label class="check-choice"><input type="checkbox" name="pages" value="About"> About</label>
-                  <label class="check-choice"><input type="checkbox" name="pages" value="Products / Services"> Products / Services</label>
-                  <label class="check-choice"><input type="checkbox" name="pages" value="Contact"> Contact</label>
-                  <label class="check-choice"><input type="checkbox" name="pages" value="Gallery / Portfolio"> Gallery / Portfolio</label>
-                  <label class="check-choice"><input type="checkbox" name="pages" value="FAQ"> FAQ</label>
-                  <label class="check-choice"><input type="checkbox" name="pages" value="Pricing"> Pricing</label>
-                  <label class="check-choice"><input type="checkbox" name="pages" value="Blog"> Blog</label>
+                  <label class="check-item"><input type="checkbox" name="pages" value="Home" checked> <span>Home page</span></label>
+                  <label class="check-item"><input type="checkbox" name="pages" value="About"> <span>About us</span></label>
+                  <label class="check-item"><input type="checkbox" name="pages" value="Products / Services"> <span>Products / services</span></label>
+                  <label class="check-item"><input type="checkbox" name="pages" value="Contact"> <span>Contact page</span></label>
+                  <label class="check-item"><input type="checkbox" name="pages" value="Gallery / Portfolio"> <span>Gallery / portfolio</span></label>
+                  <label class="check-item"><input type="checkbox" name="pages" value="Pricing"> <span>Pricing</span></label>
+                  <label class="check-item"><input type="checkbox" name="pages" value="FAQ"> <span>FAQs</span></label>
+                  <label class="check-item"><input type="checkbox" name="pages" value="Blog"> <span>Blog</span></label>
                 </div>
-                <div class="help">Choose at least one page. You can describe additional pages below.</div>
-              </div>
-
-              <div class="field">
-                <label for="extraPages">Other pages or content <span class="optional">Optional</span></label>
-                <input id="extraPages" type="text" placeholder="e.g. Delivery policy, testimonials, booking page">
-              </div>
-
-              <div class="field">
-                <span class="field-title">Preferred brand colors</span>
-                <div class="color-row">
-                  <label><span class="help">Primary</span><input id="primaryColor" class="color-input" type="color" value="#00d9ff" aria-label="Primary brand color"></label>
-                  <label><span class="help">Secondary</span><input id="secondaryColor" class="color-input" type="color" value="#7774ff" aria-label="Secondary brand color"></label>
-                  <span class="color-caption">Choose your colors or let the AI suggest a matching palette.</span>
+                <div class="field" style="margin-top:16px">
+                  <label for="extraPages">Any other pages? <span style="color:#777;font-weight:500">Optional</span></label>
+                  <input class="input" id="extraPages" type="text" placeholder="Booking, delivery policy, testimonials...">
                 </div>
               </div>
-
-              <div class="field">
-                <label for="designNotes">Anything else we should know? <span class="optional">Optional</span></label>
-                <textarea id="designNotes" placeholder="Animations, style, audience, special instructions, example features..."></textarea>
+              <div class="subheading">Useful features</div>
+              <div class="check-grid">
+                <label class="check-item"><input type="checkbox" name="features" value="Contact form"> <span>Contact form</span></label>
+                <label class="check-item"><input type="checkbox" name="features" value="Search"> <span>Search</span></label>
+                <label class="check-item"><input type="checkbox" name="features" value="Shopping cart"> <span>Shopping cart</span></label>
+                <label class="check-item"><input type="checkbox" name="features" value="Login and signup UI"> <span>Login / signup interface</span></label>
+                <label class="check-item"><input type="checkbox" name="features" value="Booking form"> <span>Booking form</span></label>
+                <label class="check-item"><input type="checkbox" name="features" value="Image gallery"> <span>Image gallery</span></label>
+                <label class="check-item"><input type="checkbox" name="features" value="Animations"> <span>Animations</span></label>
+                <label class="check-item"><input type="checkbox" name="features" value="Admin dashboard interface"> <span>Admin dashboard interface</span></label>
               </div>
-            </div>
-            <div class="actions">
-              <span class="help">Step 1 of 3</span>
-              <button type="button" class="btn btn-primary" data-next="2">Continue →</button>
-            </div>
-          </section>
+              <div class="notice">Interactive design elements can be generated in the HTML. Real accounts, databases, orders and payment processing need working backend services.</div>
+            </section>
 
-          <section class="step-panel" data-step="2">
-            <div class="card-body">
+            <section class="wizard-step" data-step="5">
               <div class="field">
-                <span class="field-title">Which domain option do you prefer? *</span>
-                <div class="option-grid">
-                  <label class="choice">
-                    <input type="radio" name="domainChoice" value="free" required>
-                    <span class="choice-content"><span class="choice-icon">🆓</span><span class="choice-title">Free subdomain</span><span class="choice-desc">Use an available free web address, if supported.</span></span>
-                  </label>
-                  <label class="choice">
-                    <input type="radio" name="domainChoice" value="purchase">
-                    <span class="choice-content"><span class="choice-icon">🌐</span><span class="choice-title">Buy a new domain</span><span class="choice-desc">Choose a custom address. Domain purchase costs extra.</span></span>
-                  </label>
-                  <label class="choice">
-                    <input type="radio" name="domainChoice" value="existing">
-                    <span class="choice-content"><span class="choice-icon">🔗</span><span class="choice-title">I have a domain</span><span class="choice-desc">Connect an address you already own.</span></span>
-                  </label>
-                  <label class="choice">
-                    <input type="radio" name="domainChoice" value="later">
-                    <span class="choice-content"><span class="choice-icon">⏳</span><span class="choice-title">Decide later</span><span class="choice-desc">Choose the domain after the website is ready.</span></span>
-                  </label>
+                <span class="field-label">Choose a design starting point</span>
+                <div class="template-grid">
+                  <label class="select-card template-card"><input type="radio" name="templateChoice" value="Minimal and clean"><span class="select-card-inner"><span class="template-art minimal"></span><span class="card-title">Minimal</span><span class="card-description">Clean, calm and spacious</span></span></label>
+                  <label class="select-card template-card"><input type="radio" name="templateChoice" value="Bold modern"><span class="select-card-inner"><span class="template-art bold"></span><span class="card-title">Bold modern</span><span class="card-description">Strong layout and contrast</span></span></label>
+                  <label class="select-card template-card"><input type="radio" name="templateChoice" value="Editorial style"><span class="select-card-inner"><span class="template-art editorial"></span><span class="card-title">Editorial</span><span class="card-description">Typography-led storytelling</span></span></label>
+                  <label class="select-card template-card"><input type="radio" name="templateChoice" value="Luxury elegant"><span class="select-card-inner"><span class="template-art luxury"></span><span class="card-title">Luxury</span><span class="card-description">Elegant and premium</span></span></label>
+                  <label class="select-card template-card"><input type="radio" name="templateChoice" value="Technology futuristic"><span class="select-card-inner"><span class="template-art tech"></span><span class="card-title">Technology</span><span class="card-description">Sharp, futuristic and sleek</span></span></label>
+                  <label class="select-card template-card"><input type="radio" name="templateChoice" value="Creative expressive"><span class="select-card-inner"><span class="template-art playful"></span><span class="card-title">Creative</span><span class="card-description">Expressive and characterful</span></span></label>
+                </div>
+              </div>
+              <div class="subheading">Or give Weblivo a visual reference</div>
+              <div class="method-grid">
+                <label class="select-card"><input type="radio" name="designMethod" value="template" checked><span class="select-card-inner"><span class="card-emoji">▧</span><span class="card-title">Use this style</span><span class="card-description">Customize a starting direction</span></span></label>
+                <label class="select-card"><input type="radio" name="designMethod" value="image"><span class="select-card-inner"><span class="card-emoji">▣</span><span class="card-title">Upload image</span><span class="card-description">Use a screenshot as inspiration</span></span></label>
+                <label class="select-card"><input type="radio" name="designMethod" value="url"><span class="select-card-inner"><span class="card-emoji">↗</span><span class="card-title">Website link</span><span class="card-description">Share a reference URL</span></span></label>
+              </div>
+              <div id="imageFields" class="conditional">
+                <label class="upload-box" for="referenceImage"><span style="font-size:23px">↑</span><strong>Choose a reference image</strong><small>PNG, JPG or WEBP · Choose a screenshot of the kind of design you like</small><input id="referenceImage" type="file" accept="image/png,image/jpeg,image/webp"></label>
+                <div id="fileInfo" class="file-info" aria-live="polite"></div>
+                <div class="notice">Image upload is currently a design-reference UI only. The image itself is not yet sent to or analyzed by the AI backend.</div>
+              </div>
+              <div id="urlFields" class="conditional">
+                <div class="field">
+                  <label for="referenceUrl">Reference website URL</label>
+                  <input class="input" id="referenceUrl" type="url" placeholder="https://example.com">
+                  <div class="notice">The current backend does not fetch or inspect this URL yet. Its address will be included as context for the AI, not copied automatically.</div>
+                </div>
+              </div>
+              <div class="field" style="margin-top:19px">
+                <label for="primaryColor">Accent color</label>
+                <div class="two-col">
+                  <div><input class="input" id="primaryColor" type="color" value="#d4ff73" style="padding:5px;height:48px" aria-label="Choose accent color"></div>
+                  <div><select class="select" id="colorMood" aria-label="Color mood"><option value="black and white with the chosen accent color">Black, white + accent</option><option value="monochrome black and white">Monochrome</option><option value="warm neutral tones">Warm neutrals</option><option value="cool muted tones">Cool muted tones</option><option value="vibrant color palette">Vibrant colors</option></select></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="wizard-step" data-step="6">
+              <div class="field">
+                <span class="field-label">What would you like to do about your domain?</span>
+                <div class="category-grid">
+                  <label class="select-card"><input type="radio" name="domainChoice" value="free subdomain"><span class="select-card-inner"><span class="card-emoji">↗</span><span class="card-title">Free subdomain</span><span class="card-description">Use a supported free address</span></span></label>
+                  <label class="select-card"><input type="radio" name="domainChoice" value="buy a new domain"><span class="select-card-inner"><span class="card-emoji">＋</span><span class="card-title">Buy a domain</span><span class="card-description">Choose a custom domain later</span></span></label>
+                  <label class="select-card"><input type="radio" name="domainChoice" value="connect existing domain"><span class="select-card-inner"><span class="card-emoji">⌁</span><span class="card-title">I have a domain</span><span class="card-description">Connect a domain you own</span></span></label>
+                  <label class="select-card"><input type="radio" name="domainChoice" value="decide later" checked><span class="select-card-inner"><span class="card-emoji">◷</span><span class="card-title">Decide later</span><span class="card-description">Make this choice after previewing</span></span></label>
                 </div>
                 <div id="existingDomainFields" class="conditional">
-                  <div class="field">
-                    <label for="existingDomain">Your domain name *</label>
-                    <input id="existingDomain" type="text" placeholder="e.g. yourbusiness.com">
-                  </div>
-                  <div class="field">
-                    <label for="domainProvider">Where did you purchase it?</label>
-                    <input id="domainProvider" type="text" placeholder="e.g. GoDaddy, Namecheap, Cloudflare">
-                  </div>
-                  <p class="help">Never enter your domain account password here. DNS setup can be guided separately.</p>
+                  <div class="field"><label for="existingDomain">Your current domain</label><input class="input" id="existingDomain" type="text" placeholder="yourbusiness.com"></div>
+                  <div class="field"><label for="domainProvider">Domain provider <span style="color:#777;font-weight:500">Optional</span></label><input class="input" id="domainProvider" type="text" placeholder="e.g. GoDaddy, Namecheap"></div>
                 </div>
                 <div id="purchaseDomainFields" class="conditional">
-                  <div class="field">
-                    <label for="desiredDomain">Preferred domain name</label>
-                    <input id="desiredDomain" type="text" placeholder="e.g. yourbusiness.com">
-                  </div>
-                  <div class="notice">Buying a domain is not free. This form does not purchase a domain or charge you. Availability and the actual price must be checked and approved before any purchase.</div>
+                  <div class="field"><label for="desiredDomain">Preferred domain name <span style="color:#777;font-weight:500">Optional</span></label><input class="input" id="desiredDomain" type="text" placeholder="yourbusiness.com"></div>
+                  <div class="notice">Domain search, live availability, price sync and checkout have not been connected yet. Selecting this option does not buy a domain.</div>
                 </div>
               </div>
-
-              <div class="field">
-                <span class="field-title">Hosting preference *</span>
-                <div class="option-grid">
-                  <label class="choice">
-                    <input type="radio" name="hostingChoice" value="Weblivo hosting if available" required>
-                    <span class="choice-content"><span class="choice-title">Weblivo hosting</span><span class="choice-desc">Use Weblivo hosting if available for the finished website.</span></span>
-                  </label>
-                  <label class="choice">
-                    <input type="radio" name="hostingChoice" value="My own hosting">
-                    <span class="choice-content"><span class="choice-title">My own hosting</span><span class="choice-desc">I already have, or will arrange, hosting.</span></span>
-                  </label>
-                  <label class="choice">
-                    <input type="radio" name="hostingChoice" value="Help me decide">
-                    <span class="choice-content"><span class="choice-title">Help me decide</span><span class="choice-desc">Explain suitable hosting options later.</span></span>
-                  </label>
-                </div>
+              <div class="subheading">Hosting preference</div>
+              <div class="category-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+                <label class="select-card"><input type="radio" name="hostingChoice" value="Weblivo hosting if available" checked><span class="select-card-inner"><span class="card-title">Weblivo</span><span class="card-description">Use Weblivo hosting if available</span></span></label>
+                <label class="select-card"><input type="radio" name="hostingChoice" value="my own hosting"><span class="select-card-inner"><span class="card-title">My hosting</span><span class="card-description">I have my own hosting</span></span></label>
+                <label class="select-card"><input type="radio" name="hostingChoice" value="help me decide"><span class="select-card-inner"><span class="card-title">Help me choose</span><span class="card-description">Recommend an option later</span></span></label>
               </div>
-
-              <div class="field">
-                <span class="field-title">Do you need an admin panel? *</span>
-                <p class="help">An admin panel lets the website owner manage supported website content without editing code.</p>
-                <div class="option-grid three">
-                  <label class="choice">
-                    <input type="radio" name="adminChoice" value="yes" required>
-                    <span class="choice-content"><span class="choice-title">Yes, I need it</span><span class="choice-desc">Manage supported content from a dashboard.</span></span>
-                  </label>
-                  <label class="choice">
-                    <input type="radio" name="adminChoice" value="no">
-                    <span class="choice-content"><span class="choice-title">No admin panel</span><span class="choice-desc">A regular website is enough.</span></span>
-                  </label>
-                  <label class="choice">
-                    <input type="radio" name="adminChoice" value="unsure">
-                    <span class="choice-content"><span class="choice-title">Not sure</span><span class="choice-desc">Help me choose what I need.</span></span>
-                  </label>
-                </div>
-                <div id="adminFields" class="conditional">
-                  <div class="field">
-                    <label for="adminEmail">Admin login email *</label>
-                    <input id="adminEmail" type="email" placeholder="you@example.com">
-                    <div class="help">This is the email the website owner wants to use to access the admin panel. Do not enter a password.</div>
-                  </div>
-                  <div class="field">
-                    <span class="field-title">What should the admin panel manage?</span>
-                    <div class="check-grid">
-                      <label class="check-choice"><input type="checkbox" name="adminFeatures" value="Edit website text and content"> Edit website content</label>
-                      <label class="check-choice"><input type="checkbox" name="adminFeatures" value="Upload and manage images"> Upload images</label>
-                      <label class="check-choice"><input type="checkbox" name="adminFeatures" value="Manage products and services"> Products / services</label>
-                      <label class="check-choice"><input type="checkbox" name="adminFeatures" value="View and manage orders"> View orders</label>
-                      <label class="check-choice"><input type="checkbox" name="adminFeatures" value="Manage blog posts"> Blog posts</label>
-                      <label class="check-choice"><input type="checkbox" name="adminFeatures" value="View customer messages"> Customer messages</label>
-                    </div>
-                    <div class="help">Available functions depend on the website and backend that are actually implemented.</div>
-                  </div>
-                  <div class="field">
-                    <label for="adminOther">Other admin functions <span class="optional">Optional</span></label>
-                    <textarea id="adminOther" placeholder="Describe any other management tools you need."></textarea>
-                  </div>
-                </div>
+              <div class="subheading">Do you need an admin panel?</div>
+              <div class="category-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+                <label class="select-card"><input type="radio" name="adminChoice" value="yes"><span class="select-card-inner"><span class="card-title">Yes</span><span class="card-description">Manage supported content</span></span></label>
+                <label class="select-card"><input type="radio" name="adminChoice" value="no" checked><span class="select-card-inner"><span class="card-title">Not needed</span><span class="card-description">Just the website</span></span></label>
+                <label class="select-card"><input type="radio" name="adminChoice" value="unsure"><span class="select-card-inner"><span class="card-title">Not sure</span><span class="card-description">Help me decide</span></span></label>
               </div>
+              <div id="adminFields" class="conditional">
+                <div class="field"><label for="adminEmail">Preferred admin email</label><input class="input" id="adminEmail" type="email" autocomplete="email" placeholder="you@example.com"><div class="helper">This is only saved in this page while you use it. It is not sent to the AI request. Do not enter a password.</div></div>
+                <div class="field"><label for="adminOther">What should you manage? <span style="color:#777;font-weight:500">Optional</span></label><input class="input" id="adminOther" type="text" placeholder="Products, orders, images, page content..."></div>
+              </div>
+              <div class="notice"><strong>One last thing:</strong> the $1 preparation button is a planned offer. Payment processing and publishing are not connected yet, and this page will not charge you.</div>
+            </section>
+          </div>
+          <div class="wizard-footer">
+            <span class="footer-hint" id="wizardHint">You can change this later.</span>
+            <div class="wizard-actions">
+              <button type="button" id="backButton" class="btn btn-quiet hidden">← Back</button>
+              <button type="button" id="nextButton" class="btn btn-primary">Continue <span class="arrow">→</span></button>
+              <button type="submit" id="generateButton" class="btn btn-primary hidden">Create my website <span class="arrow">✦</span></button>
             </div>
-            <div class="actions">
-              <button type="button" class="btn btn-secondary" data-back="1">← Back</button>
-              <button type="button" class="btn btn-primary" data-next="3">Continue →</button>
-            </div>
-          </section>
-
-          <section class="step-panel" data-step="3">
-            <div class="card-body">
-              <div class="field">
-                <span class="field-title">How would you like to design your website? *</span>
-                <p class="help">First tell us what you want. Now choose a starting point for the design.</p>
-                <div class="option-grid">
-                  <label class="choice">
-                    <input type="radio" name="designMethod" value="template" required>
-                    <span class="choice-content"><span class="choice-icon">🧩</span><span class="choice-title">Choose a template</span><span class="choice-desc">Pick a starting style and customize it to your requirements.</span></span>
-                  </label>
-                  <label class="choice">
-                    <input type="radio" name="designMethod" value="image">
-                    <span class="choice-content"><span class="choice-icon">🖼️</span><span class="choice-title">Upload a reference image</span><span class="choice-desc">Show a screenshot or design you want to take inspiration from.</span></span>
-                  </label>
-                  <label class="choice">
-                    <input type="radio" name="designMethod" value="url">
-                    <span class="choice-content"><span class="choice-icon">🌍</span><span class="choice-title">Enter a website URL</span><span class="choice-desc">Share a reference website to help explain the desired style.</span></span>
-                  </label>
-                  <label class="choice">
-                    <input type="radio" name="designMethod" value="custom">
-                    <span class="choice-content"><span class="choice-icon">✨</span><span class="choice-title">Create from my description</span><span class="choice-desc">Let AI propose a design from your requirements.</span></span>
-                  </label>
-                </div>
-              </div>
-
-              <div id="templateFields" class="method-fields">
-                <div class="field">
-                  <span class="field-title">Choose a starting style</span>
-                  <div class="template-grid">
-                    <label class="choice">
-                      <input type="radio" name="templateChoice" value="Modern business">
-                      <span class="choice-content"><span class="template-preview">🏢</span><span class="choice-title">Modern Business</span><span class="choice-desc">Clean, professional layout</span></span>
-                    </label>
-                    <label class="choice">
-                      <input type="radio" name="templateChoice" value="Fashion store">
-                      <span class="choice-content"><span class="template-preview store">👗</span><span class="choice-title">Fashion Store</span><span class="choice-desc">Product-focused shopping design</span></span>
-                    </label>
-                    <label class="choice">
-                      <input type="radio" name="templateChoice" value="Restaurant">
-                      <span class="choice-content"><span class="template-preview food">🍜</span><span class="choice-title">Restaurant</span><span class="choice-desc">Menu and reservation style</span></span>
-                    </label>
-                    <label class="choice">
-                      <input type="radio" name="templateChoice" value="Creative portfolio">
-                      <span class="choice-content"><span class="template-preview portfolio">🎨</span><span class="choice-title">Creative Portfolio</span><span class="choice-desc">Showcase projects and skills</span></span>
-                    </label>
-                    <label class="choice">
-                      <input type="radio" name="templateChoice" value="Blog and magazine">
-                      <span class="choice-content"><span class="template-preview blog">📰</span><span class="choice-title">Blog / Magazine</span><span class="choice-desc">Readable editorial layout</span></span>
-                    </label>
-                    <label class="choice">
-                      <input type="radio" name="templateChoice" value="Technology and startup">
-                      <span class="choice-content"><span class="template-preview tech">⚡</span><span class="choice-title">Tech / Startup</span><span class="choice-desc">Modern product landing page</span></span>
-                    </label>
-                    <label class="choice">
-                      <input type="radio" name="templateChoice" value="Luxury brand">
-                      <span class="choice-content"><span class="template-preview luxury">✦</span><span class="choice-title">Luxury Brand</span><span class="choice-desc">Elegant, premium presentation</span></span>
-                    </label>
-                    <label class="choice">
-                      <input type="radio" name="templateChoice" value="AI suggested template">
-                      <span class="choice-content"><span class="template-preview">🤖</span><span class="choice-title">AI Suggestion</span><span class="choice-desc">AI chooses a suitable starting style</span></span>
-                    </label>
-                  </div>
-                </div>
-              </div>
-
-              <div id="imageFields" class="method-fields">
-                <div class="field">
-                  <label class="upload-area" for="referenceImage">
-                    <span style="font-size:28px;margin-bottom:10px">⬆️</span>
-                    <strong>Click to upload a reference image</strong>
-                    <span>PNG, JPG, JPEG or WEBP. Use a screenshot or design reference.</span>
-                    <input id="referenceImage" type="file" accept="image/png,image/jpeg,image/webp">
-                  </label>
-                  <div id="filePreview" class="file-preview" aria-live="polite"></div>
-                  <div class="notice">Image selection and preview work in this page. The current text-only Worker does not yet interpret the image itself; image analysis needs to be implemented in the backend.</div>
-                </div>
-              </div>
-
-              <div id="urlFields" class="method-fields">
-                <div class="field">
-                  <label for="referenceUrl">Reference website URL *</label>
-                  <input id="referenceUrl" type="url" placeholder="https://example.com">
-                  <div class="help">Use the site as design inspiration. The generated website should use your own name, content and branding.</div>
-                  <div class="notice">Entering a URL does not automatically fetch or copy that website. Website analysis needs to be implemented in the backend.</div>
-                </div>
-              </div>
-
-              <div class="field">
-                <label for="referenceNotes">Design instructions <span class="optional">Optional</span></label>
-                <textarea id="referenceNotes" placeholder="What do you like about the design? For example, the navigation, layout, colors, spacing, or product cards. What should be different?"></textarea>
-              </div>
-
-              <div class="notice">Weblivo will send your form details to its configured AI Worker. Generated websites may need additional backend work for features such as accounts, databases, admin access, bookings and payments.</div>
-            </div>
-            <div class="actions">
-              <button type="button" class="btn btn-secondary" data-back="2">← Back</button>
-              <button type="submit" id="generateButton" class="btn btn-primary">✦ Generate my website</button>
-            </div>
-          </section>
+          </div>
         </form>
-
-        <div id="loadingBox" class="loading-box" role="status" aria-live="polite">✦ Generating your website. This may take a little while...</div>
+        <div id="loadingBox" class="loading-box" role="status" aria-live="polite">✦ Weblivo AI is working on your website...</div>
         <div id="errorBox" class="error-box" role="alert"></div>
-      </section>
-
-      <aside class="sidebar">
-        <div class="side-card">
-          <h3 class="side-title">How Weblivo works</h3>
-          <div class="side-item">
-            <span class="side-icon">01</span>
-            <div><strong>Describe your idea</strong><p>Choose your website type, pages, features and preferred colors.</p></div>
-          </div>
-          <div class="side-item">
-            <span class="side-icon">02</span>
-            <div><strong>Choose your design method</strong><p>Start with a template, image reference, website URL or your description.</p></div>
-          </div>
-          <div class="side-item">
-            <span class="side-icon">03</span>
-            <div><strong>Generate and preview</strong><p>Review the generated website and download its HTML.</p></div>
-          </div>
-        </div>
-
-        <div class="side-card">
-          <h3 class="side-title">What to know</h3>
-          <div class="side-item">
-            <span class="side-icon">✓</span>
-            <div><strong>Your own branding</strong><p>Use your website's name, colors and content in the generated design.</p></div>
-          </div>
-          <div class="side-item">
-            <span class="side-icon">↗</span>
-            <div><strong>Domain is separate</strong><p>A domain name and hosting are different things. A purchase may cost extra.</p></div>
-          </div>
-          <div class="side-item">
-            <span class="side-icon">🔒</span>
-            <div><strong>Admin access</strong><p>This form never asks for an admin password. Secure login must be configured separately.</p></div>
-          </div>
-          <span class="mini-pill">No domain purchase from this form</span>
-        </div>
-      </aside>
-    </div>
-
-    <section id="result" class="result">
-      <div class="result-head">
-        <div>
-          <h2>Your generated website</h2>
-          <p>Preview the HTML below, or download it to continue editing and hosting it.</p>
-        </div>
-        <div class="result-actions">
-          <button id="downloadButton" class="btn btn-primary" type="button">↓ Download HTML</button>
-          <button id="newWebsiteButton" class="btn btn-secondary" type="button">Start again</button>
-        </div>
       </div>
-      <div class="preview-wrap">
-        <iframe id="previewFrame" title="Generated website preview" sandbox="allow-scripts allow-forms allow-modals allow-popups"></iframe>
+    </section>
+
+    <!-- Generated site preview and $1 preparation offer -->
+    <section id="resultScreen" class="screen hidden">
+      <div class="result-wrap">
+        <div class="result-top">
+          <div>
+            <div class="step-kicker">YOUR FIRST DRAFT IS READY</div>
+            <h1 id="resultTitle">Meet your new website.</h1>
+            <p>Your AI-generated draft is below. Review it, download the HTML, and refine your idea if anything needs changing.</p>
+          </div>
+          <div class="result-controls">
+            <button class="btn btn-small" type="button" id="editAnswersButton">← Edit answers</button>
+            <button class="btn btn-primary btn-small" type="button" id="downloadButton">↓ Download HTML</button>
+          </div>
+        </div>
+        <div class="preview-shell">
+          <div class="browser-bar"><span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-dot"></span><div class="browser-address" id="previewAddress">your-website-preview</div></div>
+          <div class="preview-wrap"><iframe id="previewFrame" title="AI-generated website preview" sandbox="allow-scripts allow-forms allow-modals allow-popups"></iframe></div>
+        </div>
+        <div class="launch-card">
+          <div>
+            <div class="launch-kicker">NEXT STEP · WEBLIVO PREPARATION</div>
+            <h2>Prepare your website for just $1.</h2>
+            <p>Get ready for the next stage: publishing setup, domain choices and launch preparation. This checkout is not connected yet, so clicking the button will not charge you. Domain purchases, when supported, would be separate.</p>
+          </div>
+          <div class="price-box"><span class="price">$1 <small>one-time offer</small></span><button class="btn btn-primary" id="prepareButton" type="button">Prepare my website <span class="arrow">→</span></button></div>
+        </div>
+        <div class="result-footnote">AI-generated HTML is a draft and should be reviewed before publishing. Real login, admin dashboards, payments, databases and order systems need separately configured backend services.</div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    © <span id="year"></span> Weblivo · AI-powered website creation<br>
-    Generated HTML should be reviewed before publishing. Hosting, domains and advanced backend features may require separate setup.
-  </footer>
+  <footer class="footer">© <span id="year"></span> Weblivo · Build something that feels like you.<br>Website generation uses the configured Weblivo AI Worker. Account services, image analysis, URL inspection, domain purchasing and checkout are not yet connected.</footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-mark">✦</div>
+      <h2 id="modalTitle">One more step</h2>
+      <p id="modalMessage">This feature is not connected yet.</p>
+      <div class="modal-actions"><button type="button" class="btn" id="modalClose">Close</button><button type="button" class="btn btn-primary" id="modalPrimary">Back to preview</button></div>
+    </div>
+  </div>
 
   <script>
     /*
-      Weblivo frontend
-      Worker endpoint: https://weblivo-ai.uk7186979.workers.dev/api/generate
-
-      Keep GROQ_API_KEY in Cloudflare Worker secrets. Never put API keys here.
+      Weblivo front-end.
+      AI endpoint: https://weblivo-ai.uk7186979.workers.dev/api/generate
+      Keep GROQ_API_KEY in Cloudflare Worker secrets. Never put API keys in this file.
+      Auth and payment UI are prototypes until a real auth provider and payment processor are connected.
     */
-
     const WORKER_URL = "https://weblivo-ai.uk7186979.workers.dev";
     const GENERATE_ENDPOINT = `${WORKER_URL}/api/generate`;
 
-    const form = document.getElementById("websiteForm");
-    const panels = [...document.querySelectorAll(".step-panel")];
-    const indicators = [...document.querySelectorAll("[data-step-indicator]")];
-    const panelTitle = document.getElementById("panelTitle");
-    const panelDescription = document.getElementById("panelDescription");
-    const loadingBox = document.getElementById("loadingBox");
-    const errorBox = document.getElementById("errorBox");
-    const generateButton = document.getElementById("generateButton");
-    const result = document.getElementById("result");
-    const previewFrame = document.getElementById("previewFrame");
-    const downloadButton = document.getElementById("downloadButton");
-
+    const $ = (id) => document.getElementById(id);
+    const screens = {
+      landing: $("landingScreen"),
+      auth: $("authScreen"),
+      builder: $("builderScreen"),
+      result: $("resultScreen")
+    };
+    const form = $("websiteForm");
+    const steps = [...document.querySelectorAll(".wizard-step")];
+    const progressSegments = [...document.querySelectorAll(".progress-segment")];
+    const loadingBox = $("loadingBox");
+    const errorBox = $("errorBox");
+    const nextButton = $("nextButton");
+    const backButton = $("backButton");
+    const generateButton = $("generateButton");
+    const previewFrame = $("previewFrame");
     let currentStep = 1;
     let generatedHTML = "";
     let selectedImageName = "";
+    let authMode = "signup";
+    let returnToAuth = false;
 
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    const stepCopy = {
-      1: {
-        title: "Tell us about your website",
-        description: "The more details you provide, the better the AI can understand your idea."
-      },
-      2: {
-        title: "Domain, hosting and admin access",
-        description: "Tell us how you plan to host your website and whether you need an admin panel."
-      },
-      3: {
-        title: "Choose your design method",
-        description: "Select a starting design, add a reference, or let AI create a design from your description."
-      }
+    const stepInfo = {
+      1: { kicker: "STEP 01 / THE NAME", title: "What is your website called?", description: "Every great website starts with a name. You can always update it later.", hint: "Keep it simple and memorable." },
+      2: { kicker: "STEP 02 / THE CATEGORY", title: "What are you building?", description: "Choose the closest match. Weblivo will use it to shape the layout and content.", hint: "Choose one category to continue." },
+      3: { kicker: "STEP 03 / YOUR IDEA", title: "Describe the website you imagine.", description: "Tell us what it does, who it helps and what visitors should be able to do.", hint: "Write naturally—no technical terms needed." },
+      4: { kicker: "STEP 04 / THE DETAILS", title: "What should your website include?", description: "Pick the pages and features you need. The AI will use these as guidance.", hint: "Select at least one page." },
+      5: { kicker: "STEP 05 / THE DESIGN", title: "Choose a look that feels right.", description: "Pick a design direction. The AI will create a custom draft around your choices.", hint: "You can try another style later." },
+      6: { kicker: "STEP 06 / THE LAUNCH PLAN", title: "How would you like to launch?", description: "Tell us what you know so far. You can decide domain and hosting details later.", hint: "No purchase or payment happens here." }
     };
+
+    $("year").textContent = new Date().getFullYear();
+
+    function showScreen(name) {
+      Object.entries(screens).forEach(([key, element]) => element.classList.toggle("hidden", key !== name));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showAuth(mode = "signup") {
+      setAuthMode(mode);
+      showScreen("auth");
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      const isSignup = mode === "signup";
+      $("signupTab").classList.toggle("active", isSignup);
+      $("loginTab").classList.toggle("active", !isSignup);
+      $("signupTab").setAttribute("aria-selected", String(isSignup));
+      $("loginTab").setAttribute("aria-selected", String(!isSignup));
+      $("authTitle").textContent = isSignup ? "Create your account" : "Welcome back.";
+      $("authSubtitle").textContent = isSignup ? "Start a new project and shape your website, one step at a time." : "Log in to continue working on your website projects.";
+      $("authSubmit").innerHTML = isSignup ? 'Create account <span class="arrow">→</span>' : 'Log in <span class="arrow">→</span>';
+      $("authNameField").classList.toggle("hidden", !isSignup);
+      $("authPassword").autocomplete = isSignup ? "new-password" : "current-password";
+      $("authMessage").classList.remove("show");
+      $("authMessage").textContent = "";
+    }
+
+    function startBuilder() {
+      showScreen("builder");
+      showStep(1);
+    }
 
     function showStep(step) {
       currentStep = step;
-
-      panels.forEach(panel => {
-        panel.classList.toggle("active", Number(panel.dataset.step) === step);
-      });
-
-      indicators.forEach(item => {
-        const number = Number(item.dataset.stepIndicator);
-        item.classList.toggle("active", number === step);
-        item.classList.toggle("complete", number < step);
-        item.querySelector(".step-number").textContent = number < step ? "✓" : String(number);
-      });
-
-      panelTitle.textContent = stepCopy[step].title;
-      panelDescription.textContent = stepCopy[step].description;
-
+      steps.forEach(el => el.classList.toggle("active", Number(el.dataset.step) === step));
+      const info = stepInfo[step];
+      $("stepKicker").textContent = info.kicker;
+      $("questionTitle").textContent = info.title;
+      $("questionDescription").textContent = info.description;
+      $("wizardHint").textContent = info.hint;
+      $("progressLabel").textContent = `STEP ${step} OF 6`;
+      $("progressPercent").textContent = `${Math.round((step / 6) * 100)}% complete`;
+      progressSegments.forEach((segment, index) => segment.classList.toggle("done", index < step));
+      backButton.classList.toggle("hidden", step === 1);
+      nextButton.classList.toggle("hidden", step === 6);
+      generateButton.classList.toggle("hidden", step !== 6);
       clearError();
-      document.querySelector(".stepper").scrollIntoView({ behavior: "smooth", block: "start" });
+      document.querySelector(".builder-heading").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     function showError(message) {
@@ -1015,379 +754,252 @@
       errorBox.classList.add("show");
       loadingBox.classList.remove("show");
     }
-
     function clearError() {
       errorBox.textContent = "";
       errorBox.classList.remove("show");
     }
-
     function getRadio(name) {
       return form.querySelector(`input[name="${name}"]:checked`)?.value || "";
     }
-
     function getChecked(name) {
-      return [...form.querySelectorAll(`input[name="${name}"]:checked`)].map(input => input.value);
+      return [...form.querySelectorAll(`input[name="${name}"]:checked`)].map(el => el.value);
     }
 
-    function toggleConditional(radioName, value, elementId) {
-      const element = document.getElementById(elementId);
-      const selected = getRadio(radioName) === value;
-      element.classList.toggle("show", selected);
-
-      element.querySelectorAll("input, textarea, select").forEach(input => {
-        if (input.dataset.originalRequired === undefined) {
-          input.dataset.originalRequired = input.required ? "true" : "false";
-        }
-
-        const wasRequired = input.dataset.originalRequired === "true";
-        input.required = selected && wasRequired;
-      });
+    function toggleConditionalFields() {
+      const domain = getRadio("domainChoice");
+      $("existingDomainFields").classList.toggle("show", domain === "connect existing domain");
+      $("purchaseDomainFields").classList.toggle("show", domain === "buy a new domain");
+      const method = getRadio("designMethod");
+      $("imageFields").classList.toggle("show", method === "image");
+      $("urlFields").classList.toggle("show", method === "url");
+      $("adminFields").classList.toggle("show", getRadio("adminChoice") === "yes");
     }
 
-    function configureConditionalFields() {
-      toggleConditional("domainChoice", "existing", "existingDomainFields");
-      toggleConditional("domainChoice", "purchase", "purchaseDomainFields");
-
-      const adminFields = document.getElementById("adminFields");
-      const adminChoice = getRadio("adminChoice");
-      const needsAdmin = adminChoice === "yes";
-
-      adminFields.classList.toggle("show", needsAdmin);
-
-      const email = document.getElementById("adminEmail");
-      email.required = needsAdmin;
-    }
-
-    form.querySelectorAll('input[name="domainChoice"]').forEach(input => {
-      input.addEventListener("change", configureConditionalFields);
-    });
-
-    form.querySelectorAll('input[name="adminChoice"]').forEach(input => {
-      input.addEventListener("change", configureConditionalFields);
-    });
-
-    form.querySelectorAll('input[name="designMethod"]').forEach(input => {
-      input.addEventListener("change", () => {
-        const method = getRadio("designMethod");
-        document.getElementById("templateFields").classList.toggle("show", method === "template");
-        document.getElementById("imageFields").classList.toggle("show", method === "image");
-        document.getElementById("urlFields").classList.toggle("show", method === "url");
-
-        document.getElementById("referenceUrl").required = method === "url";
-      });
-    });
-
-    document.querySelectorAll("[data-next]").forEach(button => {
-      button.addEventListener("click", () => {
-        const target = Number(button.dataset.next);
-
-        if (!validateStep(currentStep)) return;
-        showStep(target);
-      });
-    });
-
-    document.querySelectorAll("[data-back]").forEach(button => {
-      button.addEventListener("click", () => showStep(Number(button.dataset.back)));
+    form.querySelectorAll('input[name="domainChoice"], input[name="designMethod"], input[name="adminChoice"]').forEach(input => {
+      input.addEventListener("change", toggleConditionalFields);
     });
 
     function validateStep(step) {
       clearError();
-
       if (step === 1) {
-        const name = document.getElementById("businessName");
-        const type = getRadio("websiteType");
-        const description = document.getElementById("description");
-        const pages = getChecked("pages");
-
-        if (!name.value.trim()) {
-          showError("Please enter your website or business name.");
-          name.focus();
-          return false;
-        }
-
-        if (!type) {
-          showError("Please select a website type.");
-          form.querySelector('input[name="websiteType"]').focus();
-          return false;
-        }
-
-        if (description.value.trim().length < 10) {
-          showError("Please describe your website in at least 10 characters.");
-          description.focus();
-          return false;
-        }
-
-        if (pages.length === 0 && !document.getElementById("extraPages").value.trim()) {
-          showError("Please select at least one page or describe your additional pages.");
+        if (!$ ("businessName").value.trim()) {
+          showError("Please enter a name for your website.");
+          $("businessName").focus();
           return false;
         }
       }
-
-      if (step === 2) {
-        if (!getRadio("domainChoice")) {
-          showError("Please choose a domain option.");
-          return false;
-        }
-
-        if (getRadio("domainChoice") === "existing") {
-          const domain = document.getElementById("existingDomain");
-          if (!domain.value.trim()) {
-            showError("Please enter the domain name you already own.");
-            domain.focus();
-            return false;
-          }
-        }
-
-        if (!getRadio("hostingChoice")) {
-          showError("Please choose a hosting preference.");
-          return false;
-        }
-
-        if (!getRadio("adminChoice")) {
-          showError("Please tell us whether you need an admin panel.");
-          return false;
-        }
-
-        if (getRadio("adminChoice") === "yes") {
-          const email = document.getElementById("adminEmail");
-          if (!email.value.trim() || !email.checkValidity()) {
-            showError("Please enter a valid admin login email.");
-            email.focus();
-            return false;
-          }
-        }
+      if (step === 2 && !getRadio("websiteType")) {
+        showError("Please choose a website category first.");
+        return false;
       }
-
-      if (step === 3) {
+      if (step === 3 && $("description").value.trim().length < 10) {
+        showError("Please describe your idea in at least 10 characters.");
+        $("description").focus();
+        return false;
+      }
+      if (step === 4 && getChecked("pages").length === 0 && !$("extraPages").value.trim()) {
+        showError("Please choose at least one page, or tell us which pages you need.");
+        return false;
+      }
+      if (step === 5) {
         const method = getRadio("designMethod");
         if (!method) {
-          showError("Please choose how you want to design your website.");
+          showError("Please choose a design method.");
           return false;
         }
-
+        if (method === "template" && !getRadio("templateChoice")) {
+          showError("Please choose a design style, or select another design method.");
+          return false;
+        }
+        if (method === "image" && !$ ("referenceImage").files.length) {
+          showError("Please choose a reference image, or switch to another design method.");
+          return false;
+        }
         if (method === "url") {
-          const url = document.getElementById("referenceUrl");
-          if (!url.value.trim() || !url.checkValidity()) {
+          const value = $("referenceUrl").value.trim();
+          if (!value || !$("referenceUrl").checkValidity()) {
             showError("Please enter a valid reference website URL.");
-            url.focus();
+            $("referenceUrl").focus();
             return false;
           }
         }
-
-        if (method === "template" && !getRadio("templateChoice")) {
-          showError("Please select a template style, or choose AI Suggestion.");
-          return false;
-        }
-
-        if (method === "image" && !document.getElementById("referenceImage").files.length) {
-          showError("Please select a reference image first.");
-          document.getElementById("referenceImage").focus();
+      }
+      if (step === 6 && getRadio("adminChoice") === "yes") {
+        const email = $("adminEmail").value.trim();
+        if (email && !$ ("adminEmail").checkValidity()) {
+          showError("Please enter a valid admin email, or leave it blank for now.");
+          $("adminEmail").focus();
           return false;
         }
       }
-
       return true;
     }
 
-    document.getElementById("referenceImage").addEventListener("change", event => {
-      const file = event.target.files[0];
-      const preview = document.getElementById("filePreview");
+    nextButton.addEventListener("click", () => {
+      if (validateStep(currentStep)) showStep(Math.min(6, currentStep + 1));
+    });
+    backButton.addEventListener("click", () => showStep(Math.max(1, currentStep - 1)));
 
+    $("referenceImage").addEventListener("change", event => {
+      const file = event.target.files && event.target.files[0];
       selectedImageName = file ? file.name : "";
-      preview.textContent = file
-        ? `Selected: ${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)`
-        : "";
-
-      if (file && !file.type.startsWith("image/")) {
-        preview.textContent = "Please choose an image file.";
+      $("fileInfo").textContent = file ? `Selected: ${file.name} · ${Math.max(1, Math.round(file.size / 1024))} KB` : "";
+      if (file && !["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
         event.target.value = "";
         selectedImageName = "";
+        $("fileInfo").textContent = "Please choose a PNG, JPG or WEBP image.";
+      }
+      if (file && file.size > 10 * 1024 * 1024) {
+        event.target.value = "";
+        selectedImageName = "";
+        $("fileInfo").textContent = "Please choose an image smaller than 10 MB.";
       }
     });
 
     function collectRequirements() {
-      const method = getRadio("designMethod");
       const pages = getChecked("pages");
-      const extraPages = document.getElementById("extraPages").value.trim();
-
+      const extraPages = $("extraPages").value.trim();
       if (extraPages) pages.push(`Additional pages/content: ${extraPages}`);
 
-      const features = [
-        ...getChecked("adminFeatures")
-      ];
-
-      const commonFeatures = [
-        "Responsive mobile-friendly layout",
-        ...features
-      ];
-
+      const features = getChecked("features");
+      const method = getRadio("designMethod");
       const template = getRadio("templateChoice");
-      const referenceUrl = document.getElementById("referenceUrl").value.trim();
-      const referenceNotes = document.getElementById("referenceNotes").value.trim();
-      const designNotes = document.getElementById("designNotes").value.trim();
+      const color = $("primaryColor").value;
+      const notes = $("designNotes").value.trim();
+      const refNotes = [];
+      refNotes.push(`Design direction: ${template || "AI custom design"}.`);
+      refNotes.push(`Design method: ${method || "custom"}.`);
+      refNotes.push(`Accent color: ${color}; color mood: ${$("colorMood").value}.`);
+      if (notes) refNotes.push(`Additional design instructions: ${notes}`);
+      if (method === "image") refNotes.push(`Selected image filename: ${selectedImageName}. Note: image contents are not yet provided to the AI model.`);
+      if (method === "url") refNotes.push(`Reference website URL: ${$("referenceUrl").value.trim()}. Note: the current backend does not fetch this URL.`);
 
-      let referenceText = "";
-
-      if (method === "template") {
-        referenceText = `Design method: template. Preferred starting style: ${template}.`;
-      } else if (method === "image") {
-        referenceText = `Design method: reference image. Selected image filename: ${selectedImageName}. The current backend does not receive or analyze the image contents yet.`;
-      } else if (method === "url") {
-        referenceText = `Design method: reference URL. Reference URL: ${referenceUrl}. The backend must fetch or analyze this URL separately; the URL alone does not provide the website's contents.`;
-      } else {
-        referenceText = "Design method: create a custom design from the customer's description.";
-      }
-
-      if (referenceNotes) referenceText += `\nDesign reference notes: ${referenceNotes}`;
-      if (designNotes) referenceText += `\nAdditional requirements: ${designNotes}`;
-
-      const domainChoice = getRadio("domainChoice");
-      const domainDetails = {
-        choice: domainChoice,
-        existingDomain: document.getElementById("existingDomain").value.trim(),
-        provider: document.getElementById("domainProvider").value.trim(),
-        desiredDomain: document.getElementById("desiredDomain").value.trim()
-      };
-
-      const adminChoice = getRadio("adminChoice");
-      const adminDetails = {
-        requested: adminChoice,
-        loginEmail: adminChoice === "yes" ? document.getElementById("adminEmail").value.trim() : "",
-        features: getChecked("adminFeatures"),
-        other: document.getElementById("adminOther").value.trim()
-      };
-
-      const allNotes = [
-        `Domain preference: ${domainChoice}.`,
-        domainDetails.existingDomain ? `Existing domain: ${domainDetails.existingDomain}.` : "",
-        domainDetails.provider ? `Domain provider: ${domainDetails.provider}.` : "",
-        domainDetails.desiredDomain ? `Preferred new domain: ${domainDetails.desiredDomain}.` : "",
-        `Hosting preference: ${getRadio("hostingChoice")}.`,
-        `Admin panel preference: ${adminChoice}.`,
-        adminDetails.loginEmail ? `Requested admin login email: ${adminDetails.loginEmail}.` : "",
-        adminDetails.other ? `Other admin requirements: ${adminDetails.other}.` : ""
-      ].filter(Boolean).join("\n");
-
-      referenceText += `\nCustomer setup preferences:\n${allNotes}`;
+      const domain = getRadio("domainChoice") || "decide later";
+      const domainLines = [`Domain preference: ${domain}.`, `Hosting preference: ${getRadio("hostingChoice") || "help me decide"}.`, `Admin panel preference: ${getRadio("adminChoice") || "not sure"}.`];
+      if (domain === "connect existing domain" && $("existingDomain").value.trim()) domainLines.push(`Existing domain: ${$("existingDomain").value.trim()}.`);
+      if (domain === "connect existing domain" && $("domainProvider").value.trim()) domainLines.push(`Domain provider: ${$("domainProvider").value.trim()}.`);
+      if (domain === "buy a new domain" && $("desiredDomain").value.trim()) domainLines.push(`Preferred domain name: ${$("desiredDomain").value.trim()}.`);
+      if (getRadio("adminChoice") === "yes" && $("adminOther").value.trim()) domainLines.push(`Requested admin features: ${$("adminOther").value.trim()}.`);
+      refNotes.push("Customer launch preferences (not purchases or active integrations):\n" + domainLines.join("\n"));
+      features.push("Mobile responsive layout");
 
       return {
-        businessName: document.getElementById("businessName").value.trim(),
+        businessName: $("businessName").value.trim(),
         websiteType: getRadio("websiteType"),
-        description: document.getElementById("description").value.trim(),
-        colors: `Primary: ${document.getElementById("primaryColor").value}; Secondary: ${document.getElementById("secondaryColor").value}`,
-        pages,
-        features: commonFeatures,
-        referenceText
+        description: $("description").value.trim(),
+        colors: `Primary: ${color}; Mood: ${$("colorMood").value}`,
+        pages: pages.slice(0, 12),
+        features: features.slice(0, 20),
+        referenceText: refNotes.join("\n\n")
       };
     }
 
     form.addEventListener("submit", async event => {
       event.preventDefault();
-
-      if (!validateStep(1) || !validateStep(2) || !validateStep(3)) {
-        const firstInvalidStep = currentStep;
-        showStep(firstInvalidStep);
-        return;
-      }
-
+      if (currentStep !== 6 || !validateStep(6)) return;
       clearError();
       loadingBox.classList.add("show");
-      loadingBox.textContent = "✦ Sending your requirements to Weblivo AI. Please wait...";
+      loadingBox.textContent = "✦ Weblivo AI is creating your first draft. This can take a little while...";
       generateButton.disabled = true;
-      generateButton.textContent = "Generating...";
-
+      nextButton.disabled = true;
+      backButton.disabled = true;
+      generateButton.textContent = "Creating...";
       try {
-        const requirements = collectRequirements();
-
         const response = await fetch(GENERATE_ENDPOINT, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(requirements)
+          body: JSON.stringify(collectRequirements())
         });
-
-        const rawResponse = await response.text();
+        const raw = await response.text();
         let data;
-
-        try {
-          data = JSON.parse(rawResponse);
-        } catch {
-          throw new Error(
-            `The Worker returned a response that was not JSON (HTTP ${response.status}). Check your Cloudflare Worker deployment and API route.`
-          );
-        }
-
-        if (!response.ok) {
-          throw new Error(data.error || data.message || `Request failed with HTTP ${response.status}.`);
-        }
-
-        generatedHTML =
-          typeof data.html === "string" ? data.html :
-          typeof data.code === "string" ? data.code :
-          typeof data.output === "string" ? data.output :
-          "";
-
-        if (!generatedHTML.trim()) {
-          throw new Error(data.error || "The AI response did not include HTML. Check the Worker response format.");
-        }
-
+        try { data = JSON.parse(raw); }
+        catch { throw new Error(`The Worker returned a non-JSON response (HTTP ${response.status}). Check the API route and deployment.`); }
+        if (!response.ok) throw new Error(data.error || data.message || `Request failed (HTTP ${response.status}).`);
+        generatedHTML = typeof data.html === "string" ? data.html : typeof data.code === "string" ? data.code : typeof data.output === "string" ? data.output : "";
+        if (!generatedHTML.trim()) throw new Error(data.error || "The AI response did not contain HTML.");
         previewFrame.srcdoc = generatedHTML;
-        result.classList.add("show");
+        $("resultTitle").textContent = `${$("businessName").value.trim()} — your first draft.`;
+        $("previewAddress").textContent = `${$("businessName").value.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "website"}.preview`;
         loadingBox.classList.remove("show");
-        result.scrollIntoView({ behavior: "smooth", block: "start" });
+        showScreen("result");
       } catch (error) {
         console.error("Weblivo generation error:", error);
-        showError(
-          `Website generation failed.\n\n${error.message || "Unknown error"}\n\nCheck that your Cloudflare Worker is deployed, its GROQ_API_KEY secret is configured, and /api/generate accepts the submitted fields.`
-        );
+        showError(`Website generation failed.\n\n${error.message || "Unknown error"}\n\nMake sure the Cloudflare Worker is deployed and its GROQ_API_KEY secret is configured.`);
       } finally {
         loadingBox.classList.remove("show");
         generateButton.disabled = false;
-        generateButton.textContent = "✦ Generate my website";
+        nextButton.disabled = false;
+        backButton.disabled = false;
+        generateButton.innerHTML = 'Create my website <span class="arrow">✦</span>';
       }
     });
 
-    downloadButton.addEventListener("click", () => {
-      if (!generatedHTML) {
-        showError("Generate a website first.");
-        return;
-      }
-
-      const safeName = (
-        document.getElementById("businessName").value.trim() || "weblivo-website"
-      )
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "") || "weblivo-website";
-
+    function downloadGeneratedHTML() {
+      if (!generatedHTML) return;
+      const baseName = $("businessName").value.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "weblivo-website";
       const blob = new Blob([generatedHTML], { type: "text/html;charset=utf-8" });
       const objectURL = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = objectURL;
-      link.download = `${safeName}.html`;
+      link.download = `${baseName}.html`;
       document.body.appendChild(link);
       link.click();
       link.remove();
-      URL.revokeObjectURL(objectURL);
+      setTimeout(() => URL.revokeObjectURL(objectURL), 1000);
+    }
+    $("downloadButton").addEventListener("click", downloadGeneratedHTML);
+    $("editAnswersButton").addEventListener("click", () => { showScreen("builder"); showStep(5); });
+
+    function openModal(title, message, primaryText = "Back to preview") {
+      $("modalTitle").textContent = title;
+      $("modalMessage").textContent = message;
+      $("modalPrimary").textContent = primaryText;
+      $("modalBackdrop").classList.add("show");
+      $("modalPrimary").focus();
+    }
+    function closeModal() { $("modalBackdrop").classList.remove("show"); }
+    $("prepareButton").addEventListener("click", () => openModal("Checkout isn't connected yet", "The $1 preparation offer is shown as the planned next step, but a payment provider and publishing workflow have not been connected. No payment has been taken and this button cannot charge you.", "Got it"));
+    $("modalClose").addEventListener("click", closeModal);
+    $("modalPrimary").addEventListener("click", closeModal);
+    $("modalBackdrop").addEventListener("click", event => { if (event.target === $("modalBackdrop")) closeModal(); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape") closeModal(); });
+
+    $("startBuildingButton").addEventListener("click", () => showAuth("signup"));
+    $("headerStart").addEventListener("click", () => showAuth("signup"));
+    $("headerLogin").addEventListener("click", () => showAuth("login"));
+    $("authBack").addEventListener("click", () => showScreen("landing"));
+    $("homeButton").addEventListener("click", () => showScreen("landing"));
+    $("howItWorksButton").addEventListener("click", () => openModal("From idea to first draft", "Name your website, choose a category, describe your idea, pick pages and a design style, then send your requirements to Weblivo AI for a preview. The preview can be downloaded as an HTML file.", "Let's build"));
+    $("modalPrimary").addEventListener("click", () => { closeModal(); if (!screens.builder.classList.contains("hidden")) return; });
+
+    $("signupTab").addEventListener("click", () => setAuthMode("signup"));
+    $("loginTab").addEventListener("click", () => setAuthMode("login"));
+    $("authForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const email = $("authEmail").value.trim();
+      const password = $("authPassword").value;
+      if (!email || !$("authEmail").checkValidity()) {
+        $("authMessage").textContent = "Enter a valid email address to continue.";
+        $("authMessage").classList.add("show");
+        $("authEmail").focus();
+        return;
+      }
+      if (password.length < 8) {
+        $("authMessage").textContent = "Use a password with at least 8 characters.";
+        $("authMessage").classList.add("show");
+        $("authPassword").focus();
+        return;
+      }
+      $("authMessage").textContent = "Real account services are not connected yet, so no account was created and your password was not saved. Use preview mode to continue safely.";
+      $("authMessage").classList.add("show");
+    });
+    $("guestButton").addEventListener("click", () => {
+      $("authPassword").value = "";
+      startBuilder();
     });
 
-    document.getElementById("newWebsiteButton").addEventListener("click", () => {
-      form.reset();
-      generatedHTML = "";
-      selectedImageName = "";
-      previewFrame.srcdoc = "";
-      result.classList.remove("show");
-      document.getElementById("filePreview").textContent = "";
-      document.getElementById("templateFields").classList.remove("show");
-      document.getElementById("imageFields").classList.remove("show");
-      document.getElementById("urlFields").classList.remove("show");
-      document.getElementById("referenceUrl").required = false;
-      configureConditionalFields();
-      showStep(1);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    configureConditionalFields();
+    toggleConditionalFields();
+    showScreen("landing");
   </script>
 </body>
 </html>
-```
