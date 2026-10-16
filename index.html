@@ -317,6 +317,29 @@
       .modal-actions .btn { width: 100%; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+
+    /* Weblivo v0-inspired workspace redesign */
+    :root{--bg:#09090b;--panel:#111114;--panel-2:#17171b;--panel-3:#202025;--line:#29292f;--line-bright:#393943;--text:#f7f7f8;--muted:#a1a1aa;--muted-2:#777780;--cyan:#8b8bff;--blue:#6d6dff;--purple:#9b8cff;--shadow:0 28px 80px rgba(0,0,0,.45)}
+    body{background:#09090b;color:#f7f7f8;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .app-header{min-height:66px;padding:10px 22px;background:rgba(9,9,11,.9);border-bottom:1px solid #25252b;backdrop-filter:blur(20px)}
+    .brand{font-size:19px;letter-spacing:1.1px}.brand-mark{width:33px;height:33px;font-size:21px;background:linear-gradient(140deg,#818cf8,#6d6dff 58%,#b8a7ff)}
+    .main-nav{margin-left:5%;gap:3px}.nav-button{min-width:auto;padding:6px 15px;border-radius:9px;color:#a1a1aa}.nav-button.active{background:#1d1d23;color:#fff}.nav-button.active::after{display:none}.nav-icon{font-size:16px}
+    .round-account{width:35px;height:35px;background:#18181d;border-color:#303038}.btn{border-color:#34343c;border-radius:10px;background:#17171c;color:#f4f4f5;font-size:12px;transition:transform .18s ease,border-color .18s ease,background .18s ease}.btn:hover:not(:disabled){border-color:#6868a2;background:#202027}.btn-primary{background:linear-gradient(125deg,#7777ff,#6555e8);border-color:transparent;box-shadow:0 8px 24px rgba(105,94,255,.17)}.btn-primary:hover:not(:disabled){background:linear-gradient(125deg,#8888ff,#7668fa)}
+    .layout{grid-template-columns:244px minmax(0,1fr) 286px;min-height:calc(100vh - 66px);background:#09090b}
+    .sidebar{padding:17px 13px 13px;background:#0d0d10;border-right:1px solid #25252b;gap:0}.new-chat{justify-content:flex-start;gap:10px;min-height:43px;padding:10px 12px;border:1px solid #3d3d4b;background:#19191f;border-radius:10px;font-size:12px}.new-chat:hover{background:#222229}.plus-mark{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#2a2a34;font-size:19px}.shortcut{margin-left:auto;color:#858590;font-size:10px;font-weight:600}
+    .side-label{display:flex;align-items:center;justify-content:space-between;margin:24px 9px 8px;color:#777780;font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.sidebar-nav{display:grid;gap:3px}.side-nav-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:1px solid transparent;border-radius:9px;background:transparent;color:#a7a7b0;text-align:left;font-size:12px;font-weight:550}.side-nav-item:hover{background:#19191e;color:#fff}.side-nav-item.active{background:#1d1d24;border-color:#2c2c34;color:#fff}.side-nav-icon{display:inline-grid;place-items:center;width:19px;color:#9696a7;font-size:15px}.side-count{margin-left:auto;min-width:21px;padding:3px 6px;border-radius:6px;background:#292932;color:#b8b8c3;text-align:center;font-size:9px}.project-label{margin-top:23px}.tiny-action{border:0;background:transparent;color:#777780;font-size:18px;line-height:10px}.history-list{display:grid;gap:4px}.history-item{grid-template-columns:22px minmax(0,1fr) auto;gap:8px;padding:9px 8px;border-radius:8px;color:#c5c5ce}.history-item.current-draft{border-color:#343445;background:#19191f}.history-icon{color:#8585f3;font-size:15px}.history-title{font-size:11px}.history-meta{font-size:9px;color:#797985}.draft-pill{display:inline-flex;align-items:center;padding:3px 5px;border:1px solid #3c3c4c;border-radius:5px;color:#b2b2ff;font-size:8px;font-weight:700;letter-spacing:.3px}.empty-projects{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:5px 7px;padding:13px 10px;border:1px dashed #292930;border-radius:10px}.empty-project-icon{display:grid;place-items:center;width:27px;height:27px;border:1px solid #32323c;border-radius:8px;color:#aaaaff}.empty-projects strong{font-size:11px}.empty-projects small{color:#777780;font-size:10px;line-height:1.5}.sidebar-grow,.side-spacer{flex:1;min-height:16px}.service-promo{display:flex;gap:10px;align-items:flex-start;width:100%;padding:12px 10px;border:1px solid #303044;border-radius:11px;background:linear-gradient(135deg,#1b1b27,#121218);text-align:left;color:#f4f4f8}.service-promo:hover{border-color:#6969a4;background:#20202c}.service-promo-icon{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:8px;background:#39375a;color:#d3d3ff}.service-promo-copy{display:grid;gap:5px}.service-promo-copy strong{font-size:10px}.service-promo-copy small{color:#92929f;font-size:9px;line-height:1.5}.service-promo-copy b{margin-top:2px;color:#aaaaff;font-size:9px}.service-promo-copy b span{font-size:12px}.token-wallet{margin-top:10px;padding:12px;border:1px solid #303039;border-radius:11px;background:#131317}.wallet-top{display:flex;align-items:center;gap:7px;color:#a6a6b4;font-size:9px;font-weight:800;letter-spacing:1px}.wallet-icon{display:grid;place-items:center;width:23px;height:23px;border-radius:7px;background:#28283a;color:#b8b8ff;font-size:15px}.wallet-live{margin-left:auto;padding:3px 5px;border-radius:5px;background:#24243a;color:#b7b7ff;font-size:8px;letter-spacing:0}.wallet-bottom{display:grid;gap:10px;margin-top:10px}.wallet-desc{color:#8c8c98;font-size:9px}.wallet-button{display:flex;align-items:center;justify-content:space-between;padding:8px 9px;border:1px solid #3e3e57;border-radius:8px;background:#242438;color:#d7d7ff;font-size:10px;font-weight:750}.wallet-button:hover{background:#2d2d47}.bottom-nav{display:flex;align-items:center;gap:9px;margin-top:10px;padding:10px 9px;border:0;background:transparent;color:#8b8b95;text-align:left;font-size:10px}.bottom-nav:hover{color:#fff}
+    .main-content{min-width:0;padding:30px clamp(18px,3.1vw,45px) 35px;background:radial-gradient(ellipse at 50% 0%,rgba(100,100,180,.085),transparent 48%)}.home-screen{max-width:1000px}.hero-heading{margin:21px auto 26px}.eyebrow{border-color:#303045;background:#181824;color:#d7d7ff}.eyebrow-spark{color:#b5b5ff}.hero-heading h1{font-size:clamp(36px,4vw,53px);letter-spacing:-.065em}.gradient-text{background:linear-gradient(90deg,#b3b3ff,#8d83ff 55%,#c3b4ff);background-clip:text;-webkit-background-clip:text}.hero-heading p{color:#a1a1aa;font-size:13px}.prompt-card{border:1px solid #38384a;border-radius:16px;background:linear-gradient(150deg,#16161d,#111115);box-shadow:0 22px 65px rgba(0,0,0,.25)}.prompt-label{color:#d0d0db}.prompt-symbol{color:#aaaaff}.prompt-input{min-height:110px;font-size:14px}.prompt-input::placeholder{color:#777784}.prompt-bottom{border-top-color:#2a2a32}.prompt-option{border-color:#34343e;background:#1c1c22}.send-button{background:linear-gradient(140deg,#9393ff,#6758e9);box-shadow:0 0 22px rgba(115,105,255,.18)}.prompt-note{color:#777780}.benefit{border-right-color:#292930}.benefit-icon{color:#a4a4ff;text-shadow:none}.benefit p{color:#8c8c97}.templates-section,.right-card{border-color:#292930;background:#111114;border-radius:13px}.section-icon{color:#aaaaff}.text-link{color:#aaaaff}.template-preview{border-color:#30303a;border-radius:10px}.template-preview:hover{border-color:#8888ff}.main-footer-note{color:#6f6f7a}.sidebar-right{background:#0d0d10;border-left-color:#25252b;padding:17px 13px}.right-template{color:#eee}.mini-art{border-color:#333340}
+    .subscreen-heading h1{letter-spacing:-.06em}.subscreen-heading p{color:#a1a1aa}.workspace-screen{min-width:0;display:flex;flex-direction:column;min-height:calc(100vh - 66px - 1px);margin:-30px calc(-1 * clamp(18px,3.1vw,45px)) -35px}.workspace-chat-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:24px 22px 17px;border-bottom:1px solid #232329}.workspace-kicker{display:flex;align-items:center;gap:7px;color:#9c9ca9;font-size:9px;font-weight:800;letter-spacing:1.4px}.live-dot{width:6px;height:6px;border-radius:50%;background:#9595ff;box-shadow:0 0 10px #7777ff}.workspace-chat-head h1{margin:10px 0 5px;font-size:20px;letter-spacing:-.7px}.workspace-chat-head p{max-width:300px;margin:0;color:#85858f;font-size:10px;line-height:1.55}.workspace-save{flex:none;min-height:30px;padding:7px 9px;color:#a5a5b0;font-size:9px}.workspace-conversation{display:flex;flex-direction:column;gap:18px;flex:1;min-height:190px;padding:23px 19px;overflow:auto}.assistant-message{display:grid;grid-template-columns:27px minmax(0,1fr);gap:9px;align-items:start}.assistant-avatar{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:linear-gradient(145deg,#8b8bff,#6555e8);font-size:13px;font-weight:900;color:#fff}.assistant-message strong{display:block;margin:2px 0 7px;font-size:10px}.assistant-message p{margin:0;color:#b3b3bd;font-size:11px;line-height:1.7}.user-message{align-self:flex-end;max-width:95%;padding:11px 12px;border:1px solid #39394b;border-radius:12px 12px 3px 12px;background:#202027;color:#eeeef4;font-size:11px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}.workspace-composer-wrap{padding:0 14px 12px}.workspace-composer{padding:10px;border:1px solid #3a3a49;border-radius:13px;background:#16161c;box-shadow:0 10px 30px rgba(0,0,0,.15)}.workspace-composer:focus-within{border-color:#6868a2;box-shadow:0 0 0 2px rgba(125,125,255,.07)}.workspace-composer textarea{display:block;width:100%;min-height:78px;max-height:220px;resize:vertical;border:0;outline:0;background:transparent;color:#f4f4f8;font:inherit;font-size:11px;line-height:1.7}.workspace-composer textarea::placeholder{color:#777782}.workspace-composer-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;border-top:1px solid #292930}.workspace-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.composer-tool{padding:6px 8px;border:1px solid #33333e;border-radius:7px;background:#1e1e26;color:#b7b7c4;font-size:9px}.composer-hint{color:#676772;font-size:8px}.workspace-send{display:grid;place-items:center;flex:none;width:32px;height:32px;border:0;border-radius:9px;background:linear-gradient(145deg,#9292ff,#6b5bee);color:white;font-size:20px;font-weight:800}.workspace-disclaimer{margin-top:8px;color:#666671;font-size:8px;line-height:1.5;text-align:center}
+    .workspace-preview{display:none;flex-direction:column;gap:12px;min-height:calc(100vh - 100px);height:100%;}.layout.workspace-mode{grid-template-columns:244px minmax(300px,360px) minmax(0,1fr)}.layout.workspace-mode .main-content{padding:30px 0 0;background:#0b0b0e;overflow:hidden}.layout.workspace-mode .sidebar-right{display:flex;min-width:0;padding:15px;background:#0d0d10;border-left:1px solid #25252b}.layout.workspace-mode .sidebar-right>.right-card,.layout.workspace-mode .sidebar-right>.right-brand{display:none}.layout.workspace-mode .workspace-preview{display:flex}.preview-panel-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.preview-panel-top>div{display:flex;align-items:center;gap:7px;color:#8e8e9a;font-size:9px;letter-spacing:1.2px}.preview-state-dot{width:6px;height:6px;border-radius:50%;background:#8d8dff;box-shadow:0 0 9px rgba(140,140,255,.6)}.preview-device-button{padding:7px 9px;border:1px solid #33333e;border-radius:7px;background:#18181e;color:#bdbdc8;font-size:9px}.preview-browser{display:flex;align-items:center;gap:10px;min-height:39px;padding:0 12px;border:1px solid #303039;border-radius:9px 9px 0 0;background:#17171c;color:#858590;font-size:9px}.preview-browser-dots{display:flex;gap:4px}.preview-browser-dots i{width:6px;height:6px;border-radius:50%;background:#565662}.preview-browser span{flex:1;text-align:center}.preview-browser>button{border:0;background:transparent;color:#9999a6;font-size:16px}.preview-viewport{display:flex;flex:1;min-height:350px;justify-content:center;align-items:center;overflow:auto;border:1px solid #303039;border-top:0;border-radius:0 0 10px 10px;background:radial-gradient(ellipse at 50% 35%,#181821,#101014 65%);padding:20px}.preview-empty-state{display:flex;flex-direction:column;align-items:center;width:min(430px,100%);text-align:center}.preview-window-graphic{position:relative;width:min(270px,85%);height:150px;margin:0 auto 20px;padding:17px;border:1px solid #38384b;border-radius:12px;background:linear-gradient(145deg,#1c1c27,#111116);box-shadow:0 20px 60px rgba(0,0,0,.3);transform:perspective(900px) rotateX(3deg)}.preview-graphic-bar{display:flex;gap:4px;margin-bottom:15px}.preview-graphic-bar i{width:5px;height:5px;border-radius:50%;background:#55556c}.preview-graphic-hero{display:grid;grid-template-columns:1fr .7fr;gap:7px;align-items:center}.preview-graphic-hero span{grid-row:span 3;height:62px;border-radius:6px;background:linear-gradient(145deg,#34344a,#242431)}.preview-graphic-hero b{height:7px;width:80%;border-radius:8px;background:#62627f}.preview-graphic-hero em{height:5px;width:61%;border-radius:8px;background:#3b3b51}.preview-graphic-cards{display:flex;gap:6px;margin-top:9px}.preview-graphic-cards i{height:20px;flex:1;border-radius:4px;background:#252532}.preview-empty-icon{display:grid;place-items:center;width:42px;height:42px;margin-bottom:13px;border:1px solid #35354a;border-radius:13px;background:#1c1c28;color:#b4b4ff;font-size:23px}.preview-empty-state h2{margin:0 0 9px;font-size:clamp(17px,1.8vw,23px);letter-spacing:-.6px}.preview-empty-state p{max-width:350px;margin:0;color:#8f8f9b;font-size:11px;line-height:1.7}.preview-empty-chip{display:inline-flex;align-items:center;gap:7px;margin-top:17px;padding:7px 10px;border:1px solid #32323e;border-radius:999px;background:#19191f;color:#92929f;font-size:9px}.preview-empty-chip i,.preview-footer span i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#8989a0}.preview-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0 0;color:#777783;font-size:9px}.preview-footer span{display:flex;align-items:center;gap:7px}.preview-footer span i{background:#9292ff}.preview-footer .btn{min-height:32px}
+    .store-screen{max-width:1050px}.store-screen .subscreen-heading{margin-bottom:25px}.store-screen .subscreen-heading h1{margin:10px 0;font-size:clamp(30px,3.7vw,44px)}.website-offer-card{display:flex;align-items:center;gap:17px;margin:0 0 28px;padding:20px;border:1px solid #4b4775;border-radius:15px;background:radial-gradient(ellipse at 95% 0%,rgba(130,120,255,.15),transparent 40%),linear-gradient(110deg,#181821,#111115)}.offer-spark{display:grid;place-items:center;flex:none;width:48px;height:48px;border:1px solid #4d4d79;border-radius:14px;background:#28283d;color:#ceceff;font-size:23px}.offer-copy{flex:1}.offer-tag{color:#adadff;font-size:8px;font-weight:850;letter-spacing:1.5px}.offer-copy h2{margin:6px 0;font-size:clamp(17px,2vw,23px);letter-spacing:-.7px}.offer-copy h2 span{color:#c7c5ff}.offer-copy p{max-width:650px;margin:0;color:#9a9aa7;font-size:10px;line-height:1.65}.website-offer-card>.btn{white-space:nowrap}.price-section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:13px}.price-section-head h2{margin:0 0 5px;font-size:17px;letter-spacing:-.5px}.price-section-head p{margin:0;color:#898994;font-size:10px}.price-note{color:#767681;font-size:9px}.token-pack-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.token-pack{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:167px;padding:14px;border:1px solid #2d2d36;border-radius:12px;background:#121216;color:#fff;text-align:left;transition:transform .18s,border-color .18s,background .18s}.token-pack:hover{transform:translateY(-2px);border-color:#6969a4;background:#17171f}.token-pack .pack-label{color:#898995;font-size:8px;font-weight:850;letter-spacing:1.3px}.token-pack strong{margin-top:14px;font-size:25px;letter-spacing:-1px}.token-pack .pack-unit{margin-top:1px;color:#858590;font-size:9px}.token-pack .pack-price{position:absolute;top:12px;right:13px;color:#eeeef5;font-size:16px;font-weight:800}.token-pack .pack-cta{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:auto;padding-top:14px;color:#aaaab6;font-size:9px}.pack-cta b{color:#b1b1ff;font-size:13px}.featured-pack{border-color:#6666a8;background:linear-gradient(150deg,#1d1d2c,#121217)}.featured-pack .pack-label{color:#b3b3ff}.pack-popular{position:absolute;top:-7px;right:10px;padding:4px 7px;border-radius:5px;background:#7979f5;color:#fff;font-size:7px;font-weight:900;letter-spacing:.6px}.store-footnote{display:flex;align-items:flex-start;gap:8px;margin-top:17px;padding:12px 13px;border:1px solid #2b2b34;border-radius:10px;background:#111115;color:#777782}.store-footnote>span{color:#aaaaff}.store-footnote p{margin:0;font-size:9px;line-height:1.65}.domain-search-card{display:flex;align-items:end;gap:12px;padding:18px;border:1px solid #34343e;border-radius:13px;background:#121216}.domain-search-icon{display:grid;place-items:center;flex:none;width:43px;height:43px;border:1px solid #343445;border-radius:10px;background:#20202c;color:#c5c5ff;font-size:25px}.domain-search-input-wrap{flex:1;min-width:0}.domain-search-input-wrap label{margin-bottom:8px;color:#c7c7d1}.domain-search-card .input{background:#0b0b0e;border-color:#373741}.domain-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:18px}.domain-feature{padding:17px;border:1px solid #2d2d36;border-radius:12px;background:#111115}.domain-feature>span{display:grid;place-items:center;width:31px;height:31px;border-radius:9px;background:#222233;color:#b5b5ff;font-size:18px}.domain-feature h3{margin:15px 0 7px;font-size:12px}.domain-feature p{min-height:50px;margin:0 0 10px;color:#8d8d99;font-size:10px;line-height:1.65}.template-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.gallery-template{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;overflow:hidden;min-width:0;padding:0;border:1px solid #303039;border-radius:13px;background:#121216;color:white;text-align:left;transition:transform .18s,border-color .18s}.gallery-template:hover{transform:translateY(-2px);border-color:#7777b8}.gallery-art{position:relative;grid-column:1/-1;display:flex;align-items:flex-end;gap:8px;height:134px;padding:19px;background:radial-gradient(circle at 75% 23%,#33335a,#171722 48%,#0f0f13)}.gallery-art i{display:block;width:24%;height:45%;border:1px solid rgba(255,255,255,.13);border-radius:7px;background:rgba(255,255,255,.07);box-shadow:0 8px 24px rgba(0,0,0,.14)}.gallery-art i:nth-child(2){height:70%;width:30%;background:rgba(255,255,255,.12)}.gallery-art i:nth-child(3){height:55%}.gallery-fasion .gallery-art,.gallery-fashion .gallery-art{background:radial-gradient(circle at 80% 10%,#716253,#302924 48%,#171513)}.gallery-food .gallery-art{background:radial-gradient(circle at 75% 16%,#8b5937,#3d2825 48%,#171316)}.gallery-business .gallery-art{background:radial-gradient(circle at 80% 16%,#536a7c,#23303a 50%,#101519)}.gallery-tech .gallery-art{background:radial-gradient(circle at 78% 8%,#474b9a,#21213c 50%,#101015)}.gallery-portfolio .gallery-art{background:radial-gradient(circle at 75% 10%,#685077,#29232f 49%,#111015)}.gallery-meta{display:grid;gap:5px;padding:13px 15px 15px}.gallery-meta small{color:#a9a9ff;font-size:8px;font-weight:850;letter-spacing:1.3px}.gallery-meta strong{font-size:13px}.gallery-meta em{color:#858590;font-size:9px;font-style:normal}.gallery-arrow{align-self:end;padding:0 15px 15px;color:#a3a3ff;font-size:18px}.template-copyright-note{margin-top:18px;color:#757580;font-size:9px;line-height:1.6}.service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.service-card{display:flex;flex-direction:column;padding:19px;border:1px solid #303039;border-radius:13px;background:#121216}.service-card-icon{display:grid;place-items:center;width:38px;height:38px;margin-bottom:16px;border:1px solid #35354a;border-radius:11px;background:#20202d;color:#b5b5ff;font-size:19px}.service-label{color:#a2a2ff;font-size:8px;font-weight:850;letter-spacing:1.3px}.service-card h2{margin:8px 0;font-size:18px;letter-spacing:-.7px}.service-card p{min-height:54px;margin:0;color:#92929e;font-size:10px;line-height:1.65}.service-card ul{display:grid;gap:9px;margin:17px 0 20px;padding:0;list-style:none}.service-card li{position:relative;padding-left:16px;color:#c2c2cc;font-size:10px;line-height:1.5}.service-card li:before{position:absolute;left:0;content:"✓";color:#a5a5ff}.service-card .btn{margin-top:auto}.service-note{display:flex;gap:10px;margin-top:17px;padding:14px;border:1px solid #30303b;border-radius:10px;background:#111115}.service-note>span{color:#b0b0ff;font-size:17px}.service-note strong{font-size:10px}.service-note p{margin:5px 0 0;color:#858590;font-size:9px;line-height:1.6}.settings-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:13px;padding:20px;border:1px solid #303039;border-radius:13px;background:#121216}.settings-card h3{margin:0 0 6px;font-size:12px}.settings-card p{margin:0;color:#898994;font-size:10px;line-height:1.6}.settings-pill{padding:6px 9px;border:1px solid #36364a;border-radius:7px;color:#b3b3ff;font-size:9px}.settings-divider{grid-column:1/-1;height:1px;background:#282830}.settings-card .btn{grid-column:2}.settings-card .btn-primary{grid-column:2}
+
+    .projects-page-header{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:28px}.projects-page-header h1{margin:11px 0 7px;font-size:clamp(30px,3.7vw,43px);letter-spacing:-.06em}.projects-page-header p{max-width:560px;margin:0;color:#92929d;font-size:11px;line-height:1.7}.projects-filter-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px;padding-bottom:12px;border-bottom:1px solid #292930;color:#aaaab5;font-size:10px}.projects-storage-note{display:flex;align-items:center;gap:6px;color:#74747f;font-size:9px}.projects-storage-note i{width:6px;height:6px;border-radius:50%;background:#8c8cff}.project-dashboard-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.projects-empty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:320px;padding:30px;border:1px dashed #33333e;border-radius:14px;background:rgba(18,18,22,.58);text-align:center}.projects-empty-icon{display:grid;place-items:center;width:47px;height:47px;margin-bottom:15px;border:1px solid #3a3a4b;border-radius:14px;background:#20202d;color:#b5b5ff;font-size:24px}.projects-empty h2{margin:0 0 8px;font-size:18px}.projects-empty p{max-width:350px;margin:0 0 17px;color:#858590;font-size:10px;line-height:1.7}.project-card{display:grid;grid-template-columns:65px minmax(0,1fr);gap:13px;padding:13px;border:1px solid #2e2e37;border-radius:13px;background:#121216}.project-card-art{display:grid;place-items:center;height:78px;border:1px solid #38384a;border-radius:9px;background:radial-gradient(circle at 50% 0%,#363652,#19191f 75%);color:#b5b5ff;font-size:25px}.project-card-body{min-width:0}.project-status{display:inline-flex;padding:3px 5px;border:1px solid #3f3f58;border-radius:5px;color:#b5b5ff;font-size:7px;font-weight:850;letter-spacing:.9px}.status-done{border-color:#335449;color:#95dfbe}.project-card h2{margin:7px 0 5px;overflow-wrap:anywhere;font-size:13px;letter-spacing:-.3px}.project-card p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0 0 7px;color:#92929d;font-size:9px;line-height:1.6}.project-card small{color:#696974;font-size:8px}.project-card-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.project-card-actions .btn{min-height:30px;padding:7px 9px;font-size:9px}
+
+    @media(max-width:1250px){.layout{grid-template-columns:224px minmax(0,1fr) 260px}.layout.workspace-mode{grid-template-columns:224px minmax(285px,34%) minmax(0,1fr)}.token-pack-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.main-content{padding-left:22px;padding-right:22px}.workspace-screen{margin-left:-22px;margin-right:-22px}}
+    @media(max-width:1050px){.layout{grid-template-columns:220px minmax(0,1fr)}.sidebar-right{display:none}.layout.workspace-mode{grid-template-columns:220px minmax(280px,39%) minmax(0,1fr)}.layout.workspace-mode .sidebar-right{display:flex}.main-nav{margin-left:2%}.nav-button{padding:6px 9px}.service-grid{grid-template-columns:1fr}.project-dashboard-list{grid-template-columns:1fr}.project-card p{min-height:0}.service-card p{min-height:0}.service-card ul{margin-bottom:16px}}
+    @media(max-width:760px){.app-header{min-height:62px;padding:9px 12px}.brand{font-size:16px}.brand-mark{width:29px;height:29px}.main-nav{margin:0 auto}.nav-button{padding:5px 7px}.layout{display:block;min-height:calc(100vh - 62px)}.sidebar{display:none}.sidebar.mobile-open{display:flex;position:fixed;top:62px;bottom:0;left:0;z-index:70;width:min(285px,87vw);overflow-y:auto;box-shadow:24px 0 70px rgba(0,0,0,.55)}.mobile-menu{display:inline-flex}.main-content{padding:20px 14px 26px}.hero-heading{margin-top:8px}.hero-heading h1{font-size:clamp(33px,8vw,43px)}.workspace-screen{min-height:calc(100vh - 62px);margin:-20px -14px -26px}.layout.workspace-mode{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}.layout.workspace-mode .main-content{grid-row:1;padding:0}.layout.workspace-mode .sidebar-right{grid-row:2;display:flex;padding:12px;border-left:0;border-top:1px solid #25252b}.layout.workspace-mode .workspace-preview{min-height:560px;height:65vh}.layout.workspace-mode .workspace-chat-head{padding:18px 14px 14px}.layout.workspace-mode .workspace-conversation{min-height:170px;padding:17px 14px}.layout.workspace-mode .workspace-composer-wrap{padding:0 12px 12px}.preview-viewport{min-height:420px}.benefits{grid-template-columns:repeat(2,1fr)}.template-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.token-pack-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.website-offer-card{align-items:flex-start;flex-wrap:wrap;padding:16px}.website-offer-card>.btn{width:100%}.domain-search-card{flex-wrap:wrap;align-items:center}.domain-search-input-wrap{min-width:calc(100% - 60px)}.domain-search-card>.btn{width:100%}.domain-feature-grid{grid-template-columns:1fr}.domain-feature p{min-height:0}.template-gallery{grid-template-columns:1fr}.service-grid{grid-template-columns:1fr}.settings-card{grid-template-columns:1fr}.settings-card .btn,.settings-card .btn-primary{grid-column:1}.settings-divider{grid-column:1}.subscreen-heading h1{font-size:32px}.workspace-chat-head h1{font-size:18px}.workspace-composer textarea{font-size:12px}.composer-hint{display:none}}
+    @media(max-width:440px){.brand{font-size:14px}.brand-mark{width:26px;height:26px}.header-actions .btn{padding:7px 9px;font-size:10px}.round-account{display:none}.main-nav{gap:0}.nav-button{padding:5px 6px}.nav-icon{font-size:16px}.token-pack{padding:12px;min-height:153px}.token-pack strong{font-size:23px}.token-pack .pack-price{font-size:14px}.price-section-head{align-items:flex-start;flex-direction:column}.domain-search-icon{width:36px;height:36px}.domain-search-input-wrap{min-width:calc(100% - 50px)}}
+
   </style>
 </head>
 <body>
@@ -337,21 +360,25 @@
   </header>
 
   <div class="layout">
-    <aside class="sidebar" id="leftSidebar" aria-label="Sidebar">
-      <button class="btn new-chat" id="newChatButton" type="button"><span style="font-size:18px">▣</span> New Chat</button>
-      <div class="side-heading"><span style="font-size:17px">◷</span> Chat History</div>
-      <div class="history-list" id="historyList">
-        <button class="history-item" type="button" data-prompt="Create a modern e-commerce website for a clothing brand with product cards, sizes, colors, shopping cart and contact details."><span class="history-icon">◌</span><span><span class="history-title">E-commerce Website for Clothing</span><small class="history-meta">Try this idea</small></span><span class="history-more">⋮</span></button>
-        <button class="history-item" type="button" data-prompt="Create a welcoming restaurant website with a menu, food photography, opening hours, location and table enquiry form."><span class="history-icon">◌</span><span><span class="history-title">Restaurant Website Design</span><small class="history-meta">Try this idea</small></span><span class="history-more">⋮</span></button>
-        <button class="history-item" type="button" data-prompt="Create a clean professional portfolio website with an about section, project gallery, skills and contact information."><span class="history-icon">◌</span><span><span class="history-title">Portfolio Website</span><small class="history-meta">Try this idea</small></span><span class="history-more">⋮</span></button>
-        <button class="history-item" type="button" data-prompt="Create a modern business website with services, company information, testimonials and a contact form."><span class="history-icon">◌</span><span><span class="history-title">Business Website</span><small class="history-meta">Try this idea</small></span><span class="history-more">⋮</span></button>
+    <aside class="sidebar" id="leftSidebar" aria-label="Main workspace navigation">
+      <button class="btn new-chat" id="newChatButton" type="button"><span class="plus-mark">＋</span> New project <span class="shortcut">⌘ K</span></button>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="sidebar-nav" aria-label="Workspace">
+        <button class="side-nav-item active" id="sidebarProjectsButton" type="button"><span class="side-nav-icon">▣</span><span>Projects</span><span class="side-count" id="projectCount">0</span></button>
+        <button class="side-nav-item" id="sidebarDraftsButton" type="button"><span class="side-nav-icon">◷</span><span>Drafts</span><span class="side-count" id="draftCount">0</span></button>
+        <button class="side-nav-item" id="sidebarTemplatesButton" type="button"><span class="side-nav-icon">▦</span><span>Website templates</span></button>
+        <button class="side-nav-item" id="sidebarDomainButton" type="button"><span class="side-nav-icon">◎</span><span>Domain store</span></button>
+      </nav>
+      <div class="side-label project-label"><span>Your projects</span><button type="button" id="clearDraftsButton" class="tiny-action" title="Clear browser drafts" aria-label="Clear browser drafts">···</button></div>
+      <div class="history-list" id="historyList" aria-live="polite">
+        <div class="empty-projects" id="emptyProjects"><span class="empty-project-icon">✧</span><strong>No projects yet</strong><small>Your unfinished work will appear here as drafts.</small></div>
       </div>
-      <div class="side-spacer"></div>
-      <div class="upgrade-card">
-        <div class="upgrade-title"><span class="upgrade-icon">♛</span> Upgrade to Pro</div>
-        <p>Get more website generations, faster workflows and premium design options. Plan checkout is not connected yet.</p>
-        <button class="btn btn-primary btn-block btn-small" id="plansButton" type="button">View Plans <span class="arrow">→</span></button>
-      </div>
+      <div class="sidebar-grow"></div>
+      <button class="service-promo" id="sidebarServicesButton" type="button">
+        <span class="service-promo-icon">✦</span><span class="service-promo-copy"><strong>Need a helping hand?</strong><small>Product uploads, store setup &amp; design help</small><b>Explore design services <span>↗</span></b></span>
+      </button>
+      <div class="token-wallet"><div class="wallet-top"><span class="wallet-icon">◈</span><span>AI TOKENS</span><span class="wallet-live">Flexible</span></div><div class="wallet-bottom"><span class="wallet-desc">Choose a pack that fits your project.</span><button type="button" id="buyTokensButton" class="wallet-button">Buy tokens <span>→</span></button></div></div>
+      <button class="bottom-nav" id="sidebarDesignButton" type="button"><span>⚙</span> Design &amp; settings</button>
     </aside>
 
     <main class="main-content">
@@ -391,6 +418,69 @@
           </div>
         </section>
         <div class="main-footer-note">AI-generated website drafts should be reviewed and tested before going live.</div>
+      </section>
+
+      <section id="projectsScreen" class="subscreen projects-screen hidden">
+        <div class="projects-page-header"><div><div class="workspace-kicker"><span class="live-dot"></span> YOUR WORKSPACE</div><h1 id="projectsPageTitle">Your projects</h1><p id="projectsPageDescription">All your website ideas, saved drafts and finished work in one place.</p></div><button class="btn btn-primary" id="projectsNewButton" type="button">＋ New project</button></div>
+        <div class="projects-filter-row"><span id="projectsResultCount">0 projects</span><span class="projects-storage-note"><i></i> Saved in this browser</span></div>
+        <div id="projectDashboardList" class="project-dashboard-list" aria-live="polite"></div>
+      </section>
+
+      <section id="workspaceScreen" class="workspace-screen hidden" aria-label="Website design workspace">
+        <div class="workspace-chat-head"><div><div class="workspace-kicker"><span class="live-dot"></span> WEBLIVO WORKSPACE</div><h1 id="workspaceTitle">Your new project</h1><p>Describe the details, then create a draft to see it in the preview.</p></div><button class="btn btn-small workspace-save" type="button" id="workspaceSaveStatus">Draft saved locally</button></div>
+        <div class="workspace-conversation" id="workspaceMessages" aria-live="polite"><div class="assistant-message"><span class="assistant-avatar">W</span><div><strong>Weblivo AI</strong><p>Hey! Tell me what kind of website you want to build. You can describe a design, add features, or share a reference later.</p></div></div></div>
+        <div class="workspace-composer-wrap"><div class="workspace-composer"><textarea id="workspacePrompt" rows="3" maxlength="5000" placeholder="Describe your website or tell Weblivo what to change…"></textarea><div class="workspace-composer-bottom"><div class="workspace-tools"><button class="composer-tool" id="workspaceUploadButton" type="button">＋ Add image</button><span class="composer-hint">Enter to send · Shift + Enter for a new line</span></div><button class="workspace-send" id="workspaceSendButton" type="button" aria-label="Continue to website setup">↑</button></div></div><div class="workspace-disclaimer">AI drafts may need review. Publishing, real payments and connected backend services require setup.</div></div>
+      </section>
+
+      <section id="tokenStoreScreen" class="subscreen store-screen hidden">
+        <div class="subscreen-heading"><div class="workspace-kicker"><span class="live-dot"></span> FLEXIBLE USAGE</div><h1>Get the tokens you need.</h1><p>Buy a token pack for AI chats and website-building requests. These are planned prices; checkout and actual token deductions are not connected yet.</p></div>
+        <div class="website-offer-card"><div class="offer-spark">✦</div><div class="offer-copy"><span class="offer-tag">LAUNCH OFFER</span><h2>Build any website for <span>$3</span></h2><p>A simple, transparent starting offer for your next website. Advanced integrations, domain purchases and publishing scope may require separate setup.</p></div><button class="btn btn-primary" id="websiteOfferButton" type="button">Choose $3 offer <span class="arrow">→</span></button></div>
+        <div class="price-section-head"><div><h2>Token packs</h2><p>More tokens as you choose a larger pack.</p></div><span class="price-note">USD · planned pricing</span></div>
+        <div class="token-pack-grid" id="tokenPackGrid">
+          <button class="token-pack" type="button" data-price="$1" data-tokens="1,000"><span class="pack-label">STARTER</span><strong>1,000</strong><span class="pack-unit">tokens</span><span class="pack-price">$1</span><span class="pack-cta">Choose pack <b>→</b></span></button>
+          <button class="token-pack" type="button" data-price="$2" data-tokens="2,099"><span class="pack-label">LITE</span><strong>2,099</strong><span class="pack-unit">tokens</span><span class="pack-price">$2</span><span class="pack-cta">Choose pack <b>→</b></span></button>
+          <button class="token-pack featured-pack" type="button" data-price="$3" data-tokens="3,198"><span class="pack-popular">POPULAR</span><span class="pack-label">PLUS</span><strong>3,198</strong><span class="pack-unit">tokens</span><span class="pack-price">$3</span><span class="pack-cta">Choose pack <b>→</b></span></button>
+          <button class="token-pack" type="button" data-price="$4" data-tokens="4,300"><span class="pack-label">GROW</span><strong>4,300</strong><span class="pack-unit">tokens</span><span class="pack-price">$4</span><span class="pack-cta">Choose pack <b>→</b></span></button>
+          <button class="token-pack" type="button" data-price="$5" data-tokens="5,300"><span class="pack-label">BOOST</span><strong>5,300</strong><span class="pack-unit">tokens</span><span class="pack-price">$5</span><span class="pack-cta">Choose pack <b>→</b></span></button>
+          <button class="token-pack" type="button" data-price="$6" data-tokens="6,300"><span class="pack-label">PRO</span><strong>6,300</strong><span class="pack-unit">tokens</span><span class="pack-price">$6</span><span class="pack-cta">Choose pack <b>→</b></span></button>
+          <button class="token-pack" type="button" data-price="$7" data-tokens="7,300"><span class="pack-label">MAX</span><strong>7,300</strong><span class="pack-unit">tokens</span><span class="pack-price">$7</span><span class="pack-cta">Choose pack <b>→</b></span></button>
+        </div>
+        <div class="store-footnote"><span>ⓘ</span><p>Token usage depends on the AI model and task. “1,000 tokens = $1” is your planned pricing rule, not a promise that every chat uses exactly 1,000 tokens.</p></div>
+      </section>
+
+      <section id="domainStoreScreen" class="subscreen store-screen hidden">
+        <div class="subscreen-heading"><div class="workspace-kicker"><span class="live-dot"></span> YOUR WEBSITE ADDRESS</div><h1>Find a domain for your idea.</h1><p>Search for a name to start planning your website address. Live availability, registration pricing and checkout still need to be connected.</p></div>
+        <div class="domain-search-card"><div class="domain-search-icon">◎</div><div class="domain-search-input-wrap"><label for="domainSearchInput">Your domain name</label><input id="domainSearchInput" class="input" type="text" placeholder="yourbrand.com" autocomplete="off"></div><button id="domainSearchButton" class="btn btn-primary" type="button">Check domain <span class="arrow">→</span></button></div>
+        <div class="domain-feature-grid"><article class="domain-feature"><span>↗</span><h3>Bring your own domain</h3><p>Already have a domain? Plan to connect it to your Weblivo website.</p><button type="button" class="text-link" id="existingDomainButton">Connect an existing domain →</button></article><article class="domain-feature"><span>✧</span><h3>Need a free option?</h3><p>Start with a supported hosting subdomain while you build your site.</p><button type="button" class="text-link" id="freeDomainButton">Explore free options →</button></article><article class="domain-feature"><span>⌁</span><h3>Not sure what to choose?</h3><p>Pick a memorable name that suits your business and is easy to share.</p><button type="button" class="text-link" id="domainHelpButton">Get domain guidance →</button></article></div>
+        <div class="store-footnote"><span>ⓘ</span><p>No domain is being purchased by this preview. Live availability and current prices must be verified through a domain provider before checkout.</p></div>
+      </section>
+
+      <section id="templatesScreen" class="subscreen store-screen hidden">
+        <div class="subscreen-heading"><div class="workspace-kicker"><span class="live-dot"></span> START WITH A STYLE</div><h1>Templates made for your next idea.</h1><p>Choose a visual direction as your starting point. Weblivo can customize your prompt around your brand and needs.</p></div>
+        <div class="template-gallery">
+          <button class="gallery-template gallery-gaming" data-template-prompt="Create an original gaming website with a dark neon interface, featured games, categories, search and a clean modern card layout." type="button"><span class="gallery-art"><i></i><i></i><i></i></span><span class="gallery-meta"><small>GAMING</small><strong>Neon Arcade</strong><em>Bold · Dark · Energetic</em></span><span class="gallery-arrow">↗</span></button>
+          <button class="gallery-template gallery-fashion" data-template-prompt="Create an original fashion e-commerce store with editorial typography, large product imagery, collections, product cards and a premium neutral palette." type="button"><span class="gallery-art"><i></i><i></i><i></i></span><span class="gallery-meta"><small>FASHION</small><strong>Modern Atelier</strong><em>Editorial · Refined · Minimal</em></span><span class="gallery-arrow">↗</span></button>
+          <button class="gallery-template gallery-food" data-template-prompt="Create an inviting restaurant website with an original layout, menu categories, food imagery, opening hours, location and enquiry form." type="button"><span class="gallery-art"><i></i><i></i><i></i></span><span class="gallery-meta"><small>FOOD &amp; DRINK</small><strong>Gather &amp; Table</strong><em>Warm · Welcoming · Rich</em></span><span class="gallery-arrow">↗</span></button>
+          <button class="gallery-template gallery-business" data-template-prompt="Create a polished business website with an original hero section, service cards, proof points, about section and contact form." type="button"><span class="gallery-art"><i></i><i></i><i></i></span><span class="gallery-meta"><small>BUSINESS</small><strong>Northstar Studio</strong><em>Professional · Clear · Trustworthy</em></span><span class="gallery-arrow">↗</span></button>
+          <button class="gallery-template gallery-tech" data-template-prompt="Create a sleek SaaS landing page with original branding, a clear hero, feature grid, product preview, pricing section and calls to action." type="button"><span class="gallery-art"><i></i><i></i><i></i></span><span class="gallery-meta"><small>TECH</small><strong>Orbit Product</strong><em>Futuristic · Precise · Clean</em></span><span class="gallery-arrow">↗</span></button>
+          <button class="gallery-template gallery-portfolio" data-template-prompt="Create a creative portfolio with strong typography, selected projects, about section, services and a simple contact area." type="button"><span class="gallery-art"><i></i><i></i><i></i></span><span class="gallery-meta"><small>PORTFOLIO</small><strong>Creative Grid</strong><em>Expressive · Personal · Modern</em></span><span class="gallery-arrow">↗</span></button>
+        </div>
+        <div class="template-copyright-note">Templates are design starting points; generated sites should use original branding, copy and assets.</div>
+      </section>
+
+      <section id="servicesScreen" class="subscreen store-screen hidden">
+        <div class="subscreen-heading"><div class="workspace-kicker"><span class="live-dot"></span> HUMAN DESIGN SUPPORT</div><h1>Let us handle the busywork.</h1><p>Need help after the AI builds your first draft? Choose support for product uploads, store setup or design polish.</p></div>
+        <div class="service-grid">
+          <article class="service-card"><div class="service-card-icon">▤</div><span class="service-label">ONLINE STORE</span><h2>Product upload service</h2><p>Help adding product names, photos, prices, variants, descriptions and categories to your store.</p><ul><li>Product data and image setup</li><li>Category and variant organization</li><li>Storefront review</li></ul><button type="button" class="btn btn-primary btn-block service-request" data-service="Product upload service">Request a quote <span class="arrow">→</span></button></article>
+          <article class="service-card"><div class="service-card-icon">✦</div><span class="service-label">DESIGN SUPPORT</span><h2>Polish my website</h2><p>Get help refining the visual design, mobile layout, page content and consistency.</p><ul><li>Visual improvement checklist</li><li>Mobile layout review</li><li>Content and section cleanup</li></ul><button type="button" class="btn btn-block service-request" data-service="Website design polish">Request a quote <span class="arrow">→</span></button></article>
+          <article class="service-card"><div class="service-card-icon">⚙</div><span class="service-label">SETUP &amp; LAUNCH</span><h2>Store setup assistance</h2><p>Get guided help planning domain connection, admin needs, catalogue and launch checklist.</p><ul><li>Launch requirements review</li><li>Admin and catalog planning</li><li>Integration checklist</li></ul><button type="button" class="btn btn-block service-request" data-service="Store setup assistance">Request a quote <span class="arrow">→</span></button></article>
+        </div>
+        <div class="service-note"><span>✧</span><div><strong>Made for real business owners</strong><p>Service pricing depends on product count, images, complexity and required integrations. No service request is sent until a real contact/checkout workflow is connected.</p></div></div>
+      </section>
+
+      <section id="designScreen" class="subscreen store-screen hidden">
+        <div class="subscreen-heading"><div class="workspace-kicker"><span class="live-dot"></span> PREFERENCES</div><h1>Make Weblivo feel like yours.</h1><p>Personalize the workspace experience. Account preferences and cloud sync will be available after sign-in is connected.</p></div>
+        <div class="settings-card"><div><h3>Workspace appearance</h3><p>Dark interface with electric blue accents.</p></div><span class="settings-pill">Current theme</span><div class="settings-divider"></div><div><h3>Draft storage</h3><p>Draft prompts are saved locally in this browser for this prototype only.</p></div><button class="btn" id="exportDraftsButton" type="button">Export draft list</button><div class="settings-divider"></div><div><h3>Pricing display</h3><p>Prices shown are planned UI values until real checkout and usage tracking are connected.</p></div><button class="btn btn-primary" id="settingsTokensButton" type="button">View token packs →</button></div>
       </section>
 
       <section id="authScreen" class="subscreen auth-wrap hidden">
@@ -461,7 +551,13 @@
       <footer class="footer">© <span id="year"></span> Weblivo · Build your idea into a website.<br>Account services, image analysis, URL inspection, domain purchases, publishing and checkout must be connected separately.</footer>
     </main>
 
-    <aside class="sidebar sidebar-right" aria-label="Recommendations">
+    <aside class="sidebar sidebar-right" aria-label="Website preview and recommendations">
+      <section class="workspace-preview" id="workspacePreview">
+        <div class="preview-panel-top"><div><span class="preview-state-dot"></span><strong>LIVE PREVIEW</strong></div><button type="button" class="preview-device-button" id="desktopPreviewButton" aria-label="Desktop preview">▱ Desktop</button></div>
+        <div class="preview-browser"><div class="preview-browser-dots"><i></i><i></i><i></i></div><span id="workspacePreviewAddress">your-website.preview</span><button type="button" aria-label="Refresh preview" id="refreshWorkspacePreview">↻</button></div>
+        <div class="preview-viewport" id="workspacePreviewViewport"><div class="preview-empty-state"><div class="preview-window-graphic"><div class="preview-graphic-bar"><i></i><i></i><i></i></div><div class="preview-graphic-hero"><span></span><b></b><em></em></div><div class="preview-graphic-cards"><i></i><i></i><i></i></div></div><div class="preview-empty-icon">✧</div><h2>Your website will show here</h2><p>Send your idea to start creating a website draft. Your preview will appear here once Weblivo generates it.</p><span class="preview-empty-chip"><i></i> Waiting for your idea</span></div></div>
+        <div class="preview-footer"><span><i></i> Preview canvas</span><button type="button" id="previewBuildButton" class="btn btn-primary btn-small">Build website <span class="arrow">→</span></button></div>
+      </section>
       <section class="right-card">
         <div class="section-heading"><h2><span class="section-icon">✦</span> Recommended Templates</h2><button class="text-link" id="closeRecommendations" type="button" aria-label="Hide recommendations">×</button></div>
         <div class="right-template-list">
@@ -485,7 +581,7 @@
     const WORKER_URL = "https://weblivo-ai.uk7186979.workers.dev";
     const GENERATE_ENDPOINT = `${WORKER_URL}/api/generate`;
     const $ = (id) => document.getElementById(id);
-    const screens = { landing: $("landingScreen"), auth: $("authScreen"), builder: $("builderScreen"), result: $("resultScreen") };
+    const screens = { landing: $("landingScreen"), projects: $("projectsScreen"), workspace: $("workspaceScreen"), tokens: $("tokenStoreScreen"), domainStore: $("domainStoreScreen"), templates: $("templatesScreen"), services: $("servicesScreen"), design: $("designScreen"), auth: $("authScreen"), builder: $("builderScreen"), result: $("resultScreen") };
     const form = $("websiteForm");
     const steps = [...document.querySelectorAll(".wizard-step")];
     const progressSegments = [...document.querySelectorAll(".progress-segment")];
@@ -501,6 +597,11 @@
     let authMode = "signup";
     let quickPromptForBuilder = "";
     let quickTemplateChosen = false;
+    let workspaceActive = false;
+    let currentDraftId = null;
+    let projectFilter = "all";
+    const DRAFTS_KEY = "weblivo-local-drafts-v1";
+    let localDrafts = loadLocalDrafts();
 
     const stepInfo = {
       1: { kicker: "STEP 01 / THE NAME", title: "What is your website called?", description: "Every great website starts with a name. You can always update it later.", hint: "Keep it simple and memorable." },
@@ -515,9 +616,109 @@
 
     function showScreen(name) {
       Object.entries(screens).forEach(([key, element]) => element.classList.toggle("hidden", key !== name));
-      document.querySelectorAll(".nav-button").forEach(btn => btn.classList.toggle("active", btn.id === (name === "landing" ? "navHome" : "")));
       $("leftSidebar").classList.remove("mobile-open");
+      const layout = document.querySelector(".layout");
+      layout.classList.toggle("workspace-mode", name === "workspace");
+      workspaceActive = name === "workspace";
+      document.querySelectorAll(".nav-button").forEach(btn => btn.classList.toggle("active", btn.id === (name === "landing" ? "navHome" : name === "projects" ? "yourProjectsButton" : name === "domainStore" ? "domainButton" : "")));
+      document.querySelectorAll(".side-nav-item").forEach(btn => btn.classList.toggle("active", btn.id === ({landing:"",projects:"sidebarProjectsButton",workspace:"sidebarProjectsButton",builder:"sidebarProjectsButton",result:"sidebarProjectsButton",tokens:"",domainStore:"sidebarDomainButton",templates:"sidebarTemplatesButton",services:"",design:"sidebarDesignButton"}[name] || "")));
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function loadLocalDrafts() {
+      try { const stored = JSON.parse(localStorage.getItem("weblivo-local-drafts-v1") || "[]"); return Array.isArray(stored) ? stored : []; }
+      catch (_) { return []; }
+    }
+    function persistDrafts() {
+      try { localStorage.setItem(DRAFTS_KEY, JSON.stringify(localDrafts.slice(0, 50))); } catch (_) {}
+      renderDraftList();
+      if (screens.projects && !screens.projects.classList.contains("hidden")) renderProjectDashboard(projectFilter);
+    }
+    function renderDraftList() {
+      const host = $("historyList");
+      host.innerHTML = "";
+      const uniqueDrafts = localDrafts.slice(0, 12);
+      $("projectCount").textContent = String(localDrafts.length);
+      $("draftCount").textContent = String(localDrafts.filter(item => item.status !== "complete").length);
+      if (!uniqueDrafts.length) {
+        host.innerHTML = '<div class="empty-projects" id="emptyProjects"><span class="empty-project-icon">✧</span><strong>No projects yet</strong><small>Your unfinished work will appear here as drafts.</small></div>';
+        return;
+      }
+      uniqueDrafts.forEach(item => {
+        const button = document.createElement("button"); button.type = "button"; button.className = "history-item" + (item.id === currentDraftId ? " current-draft" : "");
+        const icon = document.createElement("span"); icon.className = "history-icon"; icon.textContent = item.status === "complete" ? "▣" : "◷";
+        const copy = document.createElement("span"); copy.style.minWidth = "0";
+        const title = document.createElement("span"); title.className = "history-title"; title.textContent = item.title || "Untitled website";
+        const meta = document.createElement("small"); meta.className = "history-meta"; meta.textContent = item.status === "complete" ? "Completed" : "Draft · saved in this browser";
+        copy.append(title, meta);
+        const pill = document.createElement("span"); pill.className = "draft-pill"; pill.textContent = item.status === "complete" ? "DONE" : "DRAFT";
+        button.append(icon, copy, pill);
+        button.addEventListener("click", () => { currentDraftId = item.id; quickPromptForBuilder = item.prompt || ""; $("quickPrompt").value = quickPromptForBuilder; activateWorkspace(quickPromptForBuilder, false, item.id); });
+        host.appendChild(button);
+      });
+    }
+    function renderProjectDashboard(filter = projectFilter) {
+      projectFilter = filter;
+      const host = $("projectDashboardList");
+      if (!host) return;
+      const projects = localDrafts.filter(item => filter === "drafts" ? item.status !== "complete" : true);
+      $("projectsPageTitle").textContent = filter === "drafts" ? "Your drafts" : "Your projects";
+      $("projectsPageDescription").textContent = filter === "drafts" ? "Pick up where you left off. Unfinished ideas stay safely marked as drafts on this browser." : "All your website ideas, saved drafts and finished work in one place.";
+      $("projectsResultCount").textContent = `${projects.length} ${projects.length === 1 ? "project" : "projects"}`;
+      host.innerHTML = "";
+      if (!projects.length) {
+        host.innerHTML = `<div class="projects-empty"><div class="projects-empty-icon">✧</div><h2>${filter === "drafts" ? "No drafts yet" : "Your workspace starts here"}</h2><p>${filter === "drafts" ? "When you start writing a website idea, Weblivo saves it here as a draft." : "Create your first website idea. Anything unfinished will remain in Drafts until you complete it."}</p><button type="button" class="btn btn-primary" id="emptyProjectsNewButton">＋ Start a project</button></div>`;
+        $("emptyProjectsNewButton").addEventListener("click", () => { currentDraftId = null; $("quickPrompt").value = ""; showScreen("landing"); $("quickPrompt").focus(); });
+        return;
+      }
+      projects.forEach(item => {
+        const card = document.createElement("article"); card.className = "project-card";
+        const icon = document.createElement("div"); icon.className = "project-card-art"; icon.textContent = item.status === "complete" ? "✓" : "✧";
+        const body = document.createElement("div"); body.className = "project-card-body";
+        const status = document.createElement("span"); status.className = item.status === "complete" ? "project-status status-done" : "project-status"; status.textContent = item.status === "complete" ? "COMPLETED" : "DRAFT";
+        const title = document.createElement("h2"); title.textContent = item.title || "Untitled website";
+        const desc = document.createElement("p"); desc.textContent = item.prompt || "No prompt saved yet.";
+        const meta = document.createElement("small"); meta.textContent = `Last edited ${item.updatedAt ? new Date(item.updatedAt).toLocaleDateString() : "just now"} · This browser`;
+        const actions = document.createElement("div"); actions.className = "project-card-actions";
+        const open = document.createElement("button"); open.type = "button"; open.className = "btn btn-primary btn-small"; open.textContent = item.status === "complete" ? "Open project →" : "Continue draft →"; open.addEventListener("click", () => { currentDraftId = item.id; quickPromptForBuilder = item.prompt || ""; activateWorkspace(item.prompt || "", false, item.id); });
+        const toggle = document.createElement("button"); toggle.type = "button"; toggle.className = "btn btn-small"; toggle.textContent = item.status === "complete" ? "Move to drafts" : "Mark as done"; toggle.addEventListener("click", () => { item.status = item.status === "complete" ? "draft" : "complete"; persistDrafts(); renderProjectDashboard(projectFilter); });
+        actions.append(open,toggle); body.append(status,title,desc,meta,actions); card.append(icon,body); host.appendChild(card);
+      });
+    }
+
+    function upsertDraft(prompt, id = currentDraftId) {
+      const clean = (prompt || "").trim();
+      if (!clean) return null;
+      const title = clean.split(/[.!?\n]/)[0].trim().slice(0, 34) || "Untitled website";
+      let item = localDrafts.find(entry => entry.id === id);
+      if (!item) { item = { id: "draft-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), createdAt: new Date().toISOString(), status: "draft" }; localDrafts.unshift(item); }
+      item.prompt = clean; item.title = title; item.updatedAt = new Date().toISOString(); item.status = item.status === "complete" ? "complete" : "draft";
+      currentDraftId = item.id; persistDrafts();
+      $("workspaceTitle").textContent = title;
+      return item;
+    }
+    function activateWorkspace(prompt = "", template = false, draftId = null) {
+      quickPromptForBuilder = prompt || ""; quickTemplateChosen = !!template; currentDraftId = draftId;
+      if (prompt) { $("quickPrompt").value = prompt; $("workspacePrompt").value = prompt; }
+      if (prompt.trim()) upsertDraft(prompt, draftId);
+      const messages = $("workspaceMessages");
+      messages.innerHTML = '<div class="assistant-message"><span class="assistant-avatar">W</span><div><strong>Weblivo AI</strong><p>Hey! I’ve got your idea. Refine the brief here, then build a draft to see your website in the preview.</p></div></div>';
+      if (prompt.trim()) addUserMessage(prompt);
+      $("workspacePreviewAddress").textContent = (prompt.trim().split(/\s+/).slice(0,4).join("-").toLowerCase().replace(/[^a-z0-9-]/g, "") || "your-website") + ".preview";
+      showScreen("workspace");
+      renderDraftList();
+      if (!prompt.trim()) { $("workspacePrompt").focus(); }
+    }
+    function addUserMessage(text) {
+      const messages = $("workspaceMessages");
+      messages.querySelectorAll(".user-message").forEach(node => node.remove());
+      const bubble = document.createElement("div"); bubble.className = "user-message"; bubble.textContent = text;
+      messages.appendChild(bubble); messages.scrollTop = messages.scrollHeight;
+    }
+    function sendWorkspacePrompt() {
+      const prompt = $("workspacePrompt").value.trim();
+      if (prompt.length < 10) { openModal("Add a little more detail", "Describe the website in at least 10 characters, then continue to the project setup.", "Edit prompt", () => $("workspacePrompt").focus()); return; }
+      quickPromptForBuilder = prompt; $("quickPrompt").value = prompt; upsertDraft(prompt); addUserMessage(prompt);
+      showAuth("signup");
     }
     function showAuth(mode = "signup") { setAuthMode(mode); showScreen("auth"); }
     function setAuthMode(mode) {
@@ -711,33 +912,62 @@
     document.addEventListener("keydown", event => { if (event.key === "Escape") closeModal(); });
 
     function startFromPrompt(prompt, template = false) {
-      quickPromptForBuilder = prompt || $("quickPrompt").value.trim();
-      quickTemplateChosen = template;
-      if (quickPromptForBuilder) $("quickPrompt").value = quickPromptForBuilder;
-      showAuth("signup");
+      activateWorkspace(prompt || $("quickPrompt").value.trim(), template);
     }
+    $("quickPrompt").addEventListener("input", () => {
+      const prompt = $("quickPrompt").value;
+      if (prompt.trim() && !workspaceActive) { activateWorkspace(prompt, false); $("workspacePrompt").focus(); $("workspacePrompt").setSelectionRange($("workspacePrompt").value.length, $("workspacePrompt").value.length); }
+    });
     $("heroSend").addEventListener("click", () => {
       const prompt = $("quickPrompt").value.trim();
-      if (prompt.length < 10) { openModal("Tell us a little more", "Please describe the website you want in at least 10 characters. After that, Weblivo will take you through the project form before generating a draft.", "Okay", () => $("quickPrompt").focus()); return; }
+      if (prompt.length < 10) { openModal("Tell us a little more", "Please describe the website you want in at least 10 characters. You will then see it in your workspace before moving to project setup.", "Okay", () => $("quickPrompt").focus()); return; }
       startFromPrompt(prompt, false);
     });
+    $("workspacePrompt").addEventListener("input", () => {
+      quickPromptForBuilder = $("workspacePrompt").value;
+      $("quickPrompt").value = quickPromptForBuilder;
+      if (quickPromptForBuilder.trim()) { upsertDraft(quickPromptForBuilder); addUserMessage(quickPromptForBuilder); }
+    });
+    $("workspacePrompt").addEventListener("keydown", event => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); sendWorkspacePrompt(); } });
+    $("workspaceSendButton").addEventListener("click", sendWorkspacePrompt);
+    $("previewBuildButton").addEventListener("click", sendWorkspacePrompt);
+    $("refreshWorkspacePreview").addEventListener("click", () => openModal("Preview is waiting for your website", "Your prompt is saved as a draft in this browser. Continue to project setup and generate the first HTML draft to see the actual site preview.", "Continue", sendWorkspacePrompt));
+    $("workspaceUploadButton").addEventListener("click", () => { $("quickReferenceImage").click(); });
     $("startBuildingButton")?.addEventListener("click", () => showAuth("signup"));
     $("headerStart").addEventListener("click", () => showAuth("signup"));
     $("headerLoginIcon").addEventListener("click", () => showAuth("login"));
     $("authBack").addEventListener("click", () => showScreen("landing"));
     $("homeButton").addEventListener("click", () => showScreen("landing"));
     $("navHome").addEventListener("click", () => showScreen("landing"));
-    $("yourProjectsButton").addEventListener("click", () => openModal("Your Projects", "Project saving and a customer project dashboard are not connected yet. For now, you can create a draft and download its HTML from the preview screen."));
-    $("domainButton").addEventListener("click", () => openModal("Domain Store", "Domain search, availability checks, pricing and domain checkout are not connected yet. Choosing a domain in the project form only records your preference."));
-    $("plansButton").addEventListener("click", () => openModal("Weblivo plans", "The $3/month plan is being planned, but subscription billing, usage limits and checkout are not configured yet. This button will not charge you."));
+    $("yourProjectsButton").addEventListener("click", () => { renderProjectDashboard("all"); showScreen("projects"); });
+    $("domainButton").addEventListener("click", () => showScreen("domainStore"));
     $("helpButton").addEventListener("click", () => openModal("How Weblivo works", "1. Describe your idea. 2. Complete the project form. 3. Choose the type, pages and design. 4. Generate a draft and review it. 5. Download and test the HTML. Backend integrations and publishing need additional setup."));
-    $("viewAllTemplates").addEventListener("click", () => { showAuth("signup"); quickTemplateChosen = true; });
-    $("quickTemplateButton").addEventListener("click", () => { quickTemplateChosen = true; startFromPrompt($("quickPrompt").value.trim(), true); });
+    $("viewAllTemplates").addEventListener("click", () => showScreen("templates"));
+    $("quickTemplateButton").addEventListener("click", () => showScreen("templates"));
     document.querySelectorAll("[data-template-prompt]").forEach(button => button.addEventListener("click", () => startFromPrompt(button.dataset.templatePrompt, true)));
     document.querySelectorAll("[data-prompt]").forEach(button => button.addEventListener("click", () => startFromPrompt(button.dataset.prompt, false)));
-    $("newChatButton").addEventListener("click", () => { quickPromptForBuilder = ""; quickTemplateChosen = false; selectedImageName = ""; $("quickPrompt").value = ""; $("quickImageInfo").textContent = ""; showAuth("signup"); });
+    $("newChatButton").addEventListener("click", () => { quickPromptForBuilder = ""; quickTemplateChosen = false; selectedImageName = ""; currentDraftId = null; $("quickPrompt").value = ""; $("workspacePrompt").value = ""; $("quickImageInfo").textContent = ""; showScreen("landing"); $("quickPrompt").focus(); });
     $("mobileMenuButton").addEventListener("click", () => $("leftSidebar").classList.toggle("mobile-open"));
+    document.addEventListener("keydown", event => { if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") { event.preventDefault(); currentDraftId = null; quickPromptForBuilder = ""; $("quickPrompt").value = ""; showScreen("landing"); $("quickPrompt").focus(); } });
     $("closeRecommendations").addEventListener("click", () => { document.querySelector(".sidebar-right .right-card").classList.add("hidden"); });
+    $("sidebarProjectsButton").addEventListener("click", () => { renderProjectDashboard("all"); showScreen("projects"); });
+    $("sidebarDraftsButton").addEventListener("click", () => { renderProjectDashboard("drafts"); showScreen("projects"); });
+    $("projectsNewButton").addEventListener("click", () => { currentDraftId = null; quickPromptForBuilder = ""; $("quickPrompt").value = ""; showScreen("landing"); $("quickPrompt").focus(); });
+    $("sidebarTemplatesButton").addEventListener("click", () => showScreen("templates"));
+    $("sidebarDomainButton").addEventListener("click", () => showScreen("domainStore"));
+    $("sidebarServicesButton").addEventListener("click", () => showScreen("services"));
+    $("sidebarDesignButton").addEventListener("click", () => showScreen("design"));
+    $("buyTokensButton").addEventListener("click", () => showScreen("tokens"));
+    $("settingsTokensButton").addEventListener("click", () => showScreen("tokens"));
+    $("clearDraftsButton").addEventListener("click", () => openModal("Clear local drafts?", "This removes draft prompts saved in this browser only. It cannot delete cloud projects because cloud saving is not connected.", "Clear drafts", () => { localDrafts = []; currentDraftId = null; persistDrafts(); }));
+    $("websiteOfferButton").addEventListener("click", () => openModal("$3 website offer", "This is the planned price for a website build offer. Payment, order tracking and the final delivery scope are not connected yet, so no purchase has been made.", "Got it"));
+    document.querySelectorAll(".token-pack").forEach(pack => pack.addEventListener("click", () => openModal(`${pack.dataset.tokens} tokens · ${pack.dataset.price}`, "This token pack is a planned pricing option. Checkout, token balance and usage deduction are not connected yet; no payment has been charged.", "Got it")));
+    document.querySelectorAll(".service-request").forEach(button => button.addEventListener("click", () => openModal(button.dataset.service, "Service requests will be available once a real contact or checkout flow is connected. Pricing can depend on product count, image readiness and setup complexity.", "Got it")));
+    $("domainSearchButton").addEventListener("click", () => { const domain = $("domainSearchInput").value.trim(); if (!domain) { openModal("Enter a domain name", "Type a name such as yourbrand.com to continue.", "Okay", () => $("domainSearchInput").focus()); return; } openModal("Domain lookup isn’t connected yet", `We saved “${domain}” as your search idea, but live availability, pricing and registration are not connected. No domain has been purchased.`, "Got it"); });
+    $("existingDomainButton").addEventListener("click", () => openModal("Connect a domain", "Domain connection will require a real setup flow for your registrar and hosting provider. No DNS settings have been changed."));
+    $("freeDomainButton").addEventListener("click", () => openModal("Free domain options", "Available free hosting subdomains depend on the publishing provider. Weblivo has not connected a live domain provider yet."));
+    $("domainHelpButton").addEventListener("click", () => openModal("Choosing a domain", "Try to choose a short, memorable name that matches your business. Live checks and price comparisons will appear after a domain provider is integrated."));
+    $("exportDraftsButton").addEventListener("click", () => { const data = JSON.stringify(localDrafts, null, 2); const blob = new Blob([data], {type:"application/json"}); const url = URL.createObjectURL(blob); const link = document.createElement("a"); link.href=url; link.download="weblivo-drafts.json"; link.click(); URL.revokeObjectURL(url); });
 
     $("signupTab").addEventListener("click", () => setAuthMode("signup"));
     $("loginTab").addEventListener("click", () => setAuthMode("login"));
@@ -752,6 +982,7 @@
     });
     $("guestButton").addEventListener("click", () => { $("authPassword").value = ""; startBuilder(); });
     toggleConditionalFields();
+    renderDraftList();
     showScreen("landing");
   </script>
 </body>
