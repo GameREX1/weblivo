@@ -675,6 +675,7 @@
   <script>
     /* Weblivo front-end. Keep secrets on the Cloudflare Worker; never add API keys here. */
     const WORKER_URL = "https://weblivo-ai.uk7186979.workers.dev";
+    const CHAT_ENDPOINT = `${WORKER_URL}/api/chat`;
     const GENERATE_ENDPOINT = `${WORKER_URL}/api/generate`;
     const $ = (id) => document.getElementById(id);
     const screens = { landing: $("landingScreen"), projects: $("projectsScreen"), workspace: $("workspaceScreen"), tokens: $("tokenStoreScreen"), domainStore: $("domainStoreScreen"), templates: $("templatesScreen"), services: $("servicesScreen"), design: $("designScreen"), auth: $("authScreen"), builder: $("builderScreen"), result: $("resultScreen") };
@@ -698,6 +699,8 @@
     let projectFilter = "all";
     const DRAFTS_KEY = "weblivo-local-drafts-v1";
     let localDrafts = loadLocalDrafts();
+    let activeChatMessages = [];
+    let chatRequestInProgress = false;
 
     const stepInfo = {
       1: { kicker: "STEP 01 / THE NAME", title: "What is your website called?", description: "Every great website starts with a name. You can always update it later.", hint: "Keep it simple and memorable." },
@@ -793,43 +796,153 @@
       $("workspaceTitle").textContent = title;
       return item;
     }
+    function replayChatHistory(messages) {
+      const host = $("workspaceMessages");
+      host.innerHTML = "";
+      for (const item of messages) {
+        if (item.role === "user") addUserMessage(item.content);
+        else if (item.role === "assistant") addAssistantMessage(item.content);
+      }
+    }
+
+    function saveActiveChatHistory() {
+      const draft = localDrafts.find(item => item.id === currentDraftId);
+      if (!draft) return;
+      draft.chatMessages = activeChatMessages.slice(-16);
+      draft.updatedAt = new Date().toISOString();
+      persistDrafts();
+    }
+
     function activateWorkspace(prompt = "", template = false, draftId = null) {
-      quickPromptForBuilder = prompt || ""; quickTemplateChosen = !!template; currentDraftId = draftId;
-      if (prompt) { $("quickPrompt").value = prompt; }
+      quickPromptForBuilder = prompt || "";
+      quickTemplateChosen = !!template;
+      currentDraftId = draftId;
+      if (prompt) $("quickPrompt").value = prompt;
       $("workspacePrompt").value = "";
-      if (prompt.trim()) upsertDraft(prompt, draftId);
-      const messages = $("workspaceMessages");
-      messages.innerHTML = '<div class="assistant-message"><span class="assistant-avatar">W</span><div><strong>Weblivo AI</strong><p>Your idea is saved as a draft. Keep chatting to refine the brief, or use Build website to continue to setup and generate the HTML preview.</p></div></div>';
-      if (prompt.trim()) addUserMessage(prompt);
-      $("workspacePreviewAddress").textContent = (prompt.trim().split(/\s+/).slice(0,4).join("-").toLowerCase().replace(/[^a-z0-9-]/g, "") || "your-website") + ".preview";
+
+      const storedDraft = localDrafts.find(item => item.id === draftId);
+      activeChatMessages = Array.isArray(storedDraft?.chatMessages)
+        ? storedDraft.chatMessages.filter(item => item && ["user", "assistant"].includes(item.role) && typeof item.content === "string").slice(-16)
+        : [];
+
+      if (prompt.trim()) {
+        const draft = upsertDraft(prompt, draftId);
+        if (draft) currentDraftId = draft.id;
+      }
+
+      if (activeChatMessages.length) {
+        replayChatHistory(activeChatMessages);
+      } else {
+        $("workspaceMessages").innerHTML = "";
+        if (prompt.trim()) {
+          // The first prompt is sent to the real chat endpoint, not just saved locally.
+          sendWorkspaceMessage(prompt, { initial: true });
+        } else {
+          addAssistantMessage("Hi! Tell me what kind of website you want to build. I can help shape the brief; use Build website when you're ready to generate an HTML preview.");
+        }
+      }
+
+      $("workspacePreviewAddress").textContent = (prompt.trim().split(/\s+/).slice(0, 4).join("-").toLowerCase().replace(/[^a-z0-9-]/g, "") || "your-website") + ".preview";
       showScreen("workspace");
       renderDraftList();
-      if (!prompt.trim()) { $("workspacePrompt").focus(); }
+      if (!prompt.trim()) $("workspacePrompt").focus();
     }
+
     function addUserMessage(text) {
       const messages = $("workspaceMessages");
-      const bubble = document.createElement("div"); bubble.className = "user-message"; bubble.textContent = text;
-      messages.appendChild(bubble); messages.scrollTop = messages.scrollHeight;
+      const bubble = document.createElement("div");
+      bubble.className = "user-message";
+      bubble.textContent = text;
+      messages.appendChild(bubble);
+      messages.scrollTop = messages.scrollHeight;
     }
+
     function addAssistantMessage(text) {
       const messages = $("workspaceMessages");
-      const item = document.createElement("div"); item.className = "assistant-message";
-      const avatar = document.createElement("span"); avatar.className = "assistant-avatar"; avatar.textContent = "W";
+      const item = document.createElement("div");
+      item.className = "assistant-message";
+      const avatar = document.createElement("span");
+      avatar.className = "assistant-avatar";
+      avatar.textContent = "W";
       const content = document.createElement("div");
-      const name = document.createElement("strong"); name.textContent = "Weblivo AI";
-      const message = document.createElement("p"); message.textContent = text;
-      content.append(name, message); item.append(avatar, content); messages.appendChild(item); messages.scrollTop = messages.scrollHeight;
+      const name = document.createElement("strong");
+      name.textContent = "Weblivo AI";
+      const message = document.createElement("p");
+      message.textContent = text;
+      content.append(name, message);
+      item.append(avatar, content);
+      messages.appendChild(item);
+      messages.scrollTop = messages.scrollHeight;
+      return message;
     }
+
+    async function sendWorkspaceMessage(rawText, options = {}) {
+      const prompt = (rawText || "").trim();
+      if (!prompt || chatRequestInProgress) return;
+
+      if (!options.initial) {
+        addUserMessage(prompt);
+        quickPromptForBuilder = [quickPromptForBuilder.trim(), "Follow-up request: " + prompt].filter(Boolean).join("\n\n");
+        $("quickPrompt").value = quickPromptForBuilder;
+      } else {
+        addUserMessage(prompt);
+        quickPromptForBuilder = prompt;
+        $("quickPrompt").value = prompt;
+      }
+
+      activeChatMessages.push({ role: "user", content: prompt });
+      activeChatMessages = activeChatMessages.slice(-16);
+      const draft = upsertDraft(quickPromptForBuilder, currentDraftId);
+      if (draft) {
+        currentDraftId = draft.id;
+        draft.chatMessages = activeChatMessages.slice(-16);
+        persistDrafts();
+      }
+
+      $("workspaceSaveStatus").textContent = "Weblivo AI is thinking…";
+      const composer = $("workspacePrompt");
+      const sendButton = $("workspaceSendButton");
+      if (!options.initial) composer.value = "";
+      chatRequestInProgress = true;
+      sendButton.disabled = true;
+      const replyElement = addAssistantMessage("Thinking…");
+
+      try {
+        const response = await fetch(CHAT_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            messages: activeChatMessages.slice(-12),
+            projectBrief: quickPromptForBuilder.slice(0, 7000)
+          })
+        });
+        const raw = await response.text();
+        let data;
+        try { data = JSON.parse(raw); }
+        catch (_) { throw new Error(`Worker returned a non-JSON response (HTTP ${response.status}).`); }
+        if (!response.ok) throw new Error(data.error || `AI request failed (HTTP ${response.status}).`);
+        const reply = typeof data.message === "string" ? data.message.trim() : "";
+        if (!reply) throw new Error("The AI returned an empty reply. Please try again.");
+        replyElement.textContent = reply;
+        activeChatMessages.push({ role: "assistant", content: reply });
+        activeChatMessages = activeChatMessages.slice(-16);
+        saveActiveChatHistory();
+        $("workspaceSaveStatus").textContent = "Draft saved locally · AI connected";
+      } catch (error) {
+        console.error("Weblivo chat error:", error);
+        replyElement.textContent = `I couldn't reach Weblivo AI. ${error?.message || "Please try again."} Your prompt is still saved as a local draft.`;
+        $("workspaceSaveStatus").textContent = "Draft saved locally · AI request failed";
+      } finally {
+        chatRequestInProgress = false;
+        sendButton.disabled = false;
+        composer.focus();
+      }
+    }
+
     function sendWorkspacePrompt() {
       const prompt = $("workspacePrompt").value.trim();
       if (!prompt) return;
-      addUserMessage(prompt);
-      quickPromptForBuilder = [quickPromptForBuilder.trim(), "Follow-up request: " + prompt].filter(Boolean).join("\n\n");
-      $("quickPrompt").value = quickPromptForBuilder;
-      upsertDraft(quickPromptForBuilder);
-      $("workspaceSaveStatus").textContent = "Draft saved locally";
-      $("workspacePrompt").value = "";
-      addAssistantMessage("Saved to your draft. Use Build website in the preview panel to continue to setup and generate the HTML draft.");
+      sendWorkspaceMessage(prompt);
     }
     function showAuth(mode = "signup") { setAuthMode(mode); showScreen("auth"); }
     function setAuthMode(mode) {
