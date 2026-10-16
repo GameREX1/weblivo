@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#060b16">
+  <meta name="theme-color" content="#000000">
   <meta name="description" content="Turn your idea into a website with Weblivo AI.">
   <title>Weblivo — AI Website Builder</title>
   <style>
@@ -340,6 +340,102 @@
     @media(max-width:760px){.app-header{min-height:62px;padding:9px 12px}.brand{font-size:16px}.brand-mark{width:29px;height:29px}.main-nav{margin:0 auto}.nav-button{padding:5px 7px}.layout{display:block;min-height:calc(100vh - 62px)}.sidebar{display:none}.sidebar.mobile-open{display:flex;position:fixed;top:62px;bottom:0;left:0;z-index:70;width:min(285px,87vw);overflow-y:auto;box-shadow:24px 0 70px rgba(0,0,0,.55)}.mobile-menu{display:inline-flex}.main-content{padding:20px 14px 26px}.hero-heading{margin-top:8px}.hero-heading h1{font-size:clamp(33px,8vw,43px)}.workspace-screen{min-height:calc(100vh - 62px);margin:-20px -14px -26px}.layout.workspace-mode{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}.layout.workspace-mode .main-content{grid-row:1;padding:0}.layout.workspace-mode .sidebar-right{grid-row:2;display:flex;padding:12px;border-left:0;border-top:1px solid #25252b}.layout.workspace-mode .workspace-preview{min-height:560px;height:65vh}.layout.workspace-mode .workspace-chat-head{padding:18px 14px 14px}.layout.workspace-mode .workspace-conversation{min-height:170px;padding:17px 14px}.layout.workspace-mode .workspace-composer-wrap{padding:0 12px 12px}.preview-viewport{min-height:420px}.benefits{grid-template-columns:repeat(2,1fr)}.template-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.token-pack-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.website-offer-card{align-items:flex-start;flex-wrap:wrap;padding:16px}.website-offer-card>.btn{width:100%}.domain-search-card{flex-wrap:wrap;align-items:center}.domain-search-input-wrap{min-width:calc(100% - 60px)}.domain-search-card>.btn{width:100%}.domain-feature-grid{grid-template-columns:1fr}.domain-feature p{min-height:0}.template-gallery{grid-template-columns:1fr}.service-grid{grid-template-columns:1fr}.settings-card{grid-template-columns:1fr}.settings-card .btn,.settings-card .btn-primary{grid-column:1}.settings-divider{grid-column:1}.subscreen-heading h1{font-size:32px}.workspace-chat-head h1{font-size:18px}.workspace-composer textarea{font-size:12px}.composer-hint{display:none}}
     @media(max-width:440px){.brand{font-size:14px}.brand-mark{width:26px;height:26px}.header-actions .btn{padding:7px 9px;font-size:10px}.round-account{display:none}.main-nav{gap:0}.nav-button{padding:5px 6px}.nav-icon{font-size:16px}.token-pack{padding:12px;min-height:153px}.token-pack strong{font-size:23px}.token-pack .pack-price{font-size:14px}.price-section-head{align-items:flex-start;flex-direction:column}.domain-search-icon{width:36px;height:36px}.domain-search-input-wrap{min-width:calc(100% - 50px)}}
 
+  
+
+    /* WEBLIVO minimal v0-style layout: pure black, centered prompt, hover sidebar */
+    :root{color-scheme:dark;--bg:#000000;--panel:#000000;--panel-2:#000000;--panel-3:#0b0b0b;--line:#242424;--line-bright:#343434;--text:#f5f5f5;--muted:#9b9b9b;--muted-2:#777777;--cyan:#b1b1ff;--blue:#8585ff;--purple:#a8a0ff;--shadow:0 24px 70px rgba(0,0,0,.7)}
+    html,body{width:100%;min-height:100%;background:#000!important;color:#f5f5f5}
+    body{min-width:320px;background:#000!important}
+    .app-header{background:#000;border-bottom:1px solid #202020;backdrop-filter:none}
+    body[data-screen="landing"]>.app-header{display:none!important}
+    .layout{display:block;min-height:100vh;background:#000!important}
+    .main-content{width:100%;min-width:0;min-height:100vh;padding:36px clamp(18px,4vw,56px);background:#000!important}
+    .sidebar{position:fixed;top:0;bottom:0;left:0;z-index:90;width:260px;min-height:100vh;overflow-x:hidden;overflow-y:auto;padding:17px 13px 13px;background:#000!important;border-right:1px solid #262626;box-shadow:none;transform:translateX(calc(-100% + 16px));transition:transform .22s ease,box-shadow .22s ease;will-change:transform}
+    .sidebar::after{content:"";position:absolute;top:calc(50% - 36px);right:0;width:3px;height:72px;border-radius:4px 0 0 4px;background:#3b3b3b;opacity:.9;pointer-events:none}
+    .sidebar:hover,.sidebar:focus-within,.sidebar.mobile-open,.sidebar.pinned-open{transform:translateX(0);box-shadow:24px 0 70px rgba(0,0,0,.72)}
+    .sidebar-right{display:none!important}
+    .main-nav{margin-left:auto}
+    .btn{background:#090909;border-color:#333;border-radius:9px;color:#eee}
+    .btn-primary{background:#f5f5f5;color:#050505;border-color:#f5f5f5;box-shadow:none}
+    .btn-primary:hover:not(:disabled){background:#dcdcdc;color:#000}
+    .btn:hover:not(:disabled){background:#171717;border-color:#5a5a5a}
+    .new-chat,.service-promo,.token-wallet,.upgrade-card,.right-card,.templates-section,.prompt-card,.auth-card,.wizard-card,.launch-card,.website-offer-card,.domain-search-card,.domain-feature,.service-card,.settings-card,.project-card,.projects-empty,.token-pack,.conditional,.select-card-inner,.check-item,.upload-box{background:#000!important;box-shadow:none!important}
+    .new-chat,.service-promo,.token-wallet,.prompt-card,.templates-section,.right-card,.auth-card,.wizard-card,.launch-card,.website-offer-card,.domain-search-card,.domain-feature,.service-card,.settings-card,.project-card,.projects-empty,.token-pack,.conditional,.select-card-inner,.check-item,.upload-box{border-color:#2a2a2a!important}
+    .layout:not(.workspace-mode) .main-content{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px 30px;background:#000!important}
+    body[data-screen="landing"] .main-content{min-height:100vh}
+    #landingScreen.home-screen{width:min(760px,calc(100vw - 70px));max-width:760px;margin:0 auto;display:block}
+    body[data-screen="landing"] .hero-heading,
+    body[data-screen="landing"] .prompt-note,
+    body[data-screen="landing"] .benefits,
+    body[data-screen="landing"] .templates-section,
+    body[data-screen="landing"] .main-footer-note,
+    body[data-screen="landing"] .footer{display:none!important}
+    body[data-screen="landing"] .prompt-card{width:100%;margin:0;padding:10px 12px 10px 18px;border:1px solid #303030!important;border-radius:17px;background:#080808!important;box-shadow:0 8px 38px rgba(0,0,0,.38)!important}
+    body[data-screen="landing"] .prompt-label{display:none!important}
+    body[data-screen="landing"] .prompt-input{min-height:92px;max-height:260px;padding:11px 4px 17px;resize:none;font-size:15px;line-height:1.7;color:#f5f5f5}
+    body[data-screen="landing"] .prompt-input::placeholder{color:#777;opacity:1}
+    body[data-screen="landing"] .prompt-bottom{border-top:1px solid #252525;padding-top:10px}
+    body[data-screen="landing"] .prompt-option{border-color:#303030;background:#101010;color:#bdbdbd}
+    body[data-screen="landing"] .send-button{width:38px;height:38px;border-radius:11px;background:#f1f1f1;color:#050505;box-shadow:none;font-size:19px}
+    body[data-screen="landing"] .send-button:hover{background:#d6d6d6}
+    body[data-screen="landing"] #quickImageInfo{margin:0;color:#aaa;font-size:10px}
+    .layout.workspace-mode{display:grid;grid-template-columns:minmax(315px,36vw) minmax(0,1fr);gap:0;min-height:calc(100vh - 66px);height:calc(100vh - 66px);background:#000!important}
+    .layout.workspace-mode .main-content{display:block;min-width:0;height:calc(100vh - 66px);min-height:0;overflow:hidden;padding:0!important;background:#000!important;border-right:1px solid #242424}
+    .layout.workspace-mode .sidebar-right{display:flex!important;flex-direction:column;min-width:0;height:calc(100vh - 66px);min-height:0;padding:13px!important;background:#000!important;border-left:0;border-right:0}
+    .layout.workspace-mode .sidebar-right>.right-card,.layout.workspace-mode .sidebar-right>.right-brand{display:none!important}
+    .workspace-screen{height:100%;min-height:0;margin:0;display:flex;flex-direction:column;background:#000}
+    .workspace-chat-head{padding:16px 17px 13px;border-bottom:1px solid #252525}
+    .workspace-kicker{color:#929292}
+    .live-dot{background:#aaaaff;box-shadow:none}
+    .workspace-chat-head h1{margin:8px 0 4px;font-size:17px;font-weight:650;letter-spacing:-.4px}
+    .workspace-chat-head p{max-width:100%;color:#888;font-size:10px}
+    .workspace-save{border-color:#292929;background:#050505;color:#999}
+    .workspace-conversation{flex:1;min-height:0;gap:17px;padding:20px 16px;overflow:auto;background:#000}
+    .assistant-avatar{background:#f0f0f0;color:#000;border-radius:50%;font-size:12px}
+    .assistant-message strong{color:#eee;font-size:11px}
+    .assistant-message p{color:#b7b7b7;font-size:12px}
+    .user-message{max-width:94%;border:1px solid #303030;border-radius:13px 13px 3px 13px;background:#191919;color:#f0f0f0;font-size:12px}
+    .workspace-composer-wrap{padding:0 12px 10px;background:#000}
+    .workspace-composer{border:1px solid #353535;border-radius:13px;background:#080808;box-shadow:none;padding:10px}
+    .workspace-composer:focus-within{border-color:#656565;box-shadow:0 0 0 1px #303030}
+    .workspace-composer textarea{min-height:72px;color:#f5f5f5;font-size:12px}
+    .workspace-composer textarea::placeholder{color:#777}
+    .workspace-composer-bottom{border-top-color:#252525}
+    .composer-tool{border-color:#303030;background:#0c0c0c;color:#c0c0c0}
+    .workspace-send{background:#f2f2f2;color:#050505;box-shadow:none;border-radius:9px}
+    .workspace-disclaimer{color:#696969}
+    .workspace-preview{display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0;height:100%;padding:2px 0 0;background:#000}
+    .preview-panel-top{min-height:28px}
+    .preview-panel-top>div{color:#aaa;font-size:9px}
+    .preview-device-button{border-color:#303030;background:#080808;color:#aaa}
+    .preview-browser{min-height:36px;border-color:#2c2c2c;border-radius:8px 8px 0 0;background:#080808;color:#888}
+    .preview-browser-dots i{background:#535353}
+    .preview-viewport{display:flex;flex:1;min-height:0;overflow:auto;align-items:center;justify-content:center;border:1px solid #2c2c2c;border-top:0;border-radius:0 0 8px 8px;background:#000;padding:20px}
+    .preview-window-graphic{border-color:#333;background:#050505;box-shadow:none;transform:none}
+    .preview-graphic-bar i{background:#555}
+    .preview-graphic-hero span{background:#242424}.preview-graphic-hero b{background:#656565}.preview-graphic-hero em,.preview-graphic-cards i{background:#282828}
+    .preview-empty-icon{background:#080808;border-color:#343434;color:#eee}
+    .preview-empty-state h2{color:#eee;font-size:20px;font-weight:600}
+    .preview-empty-state p{color:#818181;font-size:11px}
+    .preview-empty-chip{background:#080808;border-color:#2b2b2b;color:#8d8d8d}
+    .preview-empty-chip i{background:#888}
+    .preview-footer{color:#777;border-top:1px solid #1e1e1e;padding-top:10px}
+    .preview-footer span i{background:#aaa}
+    .preview-footer .btn-primary{background:#f2f2f2;color:#000}
+    .subscreen,.subscreen-heading p,.store-footnote,.projects-filter-row,.projects-storage-note,.project-card p,.project-card small,.domain-feature p,.service-card p,.service-note p,.template-copyright-note,.settings-card p{color:#999}
+    .subscreen-heading h1,.projects-page-header h1,.project-card h2,.service-card h2,.domain-feature h3{color:#f3f3f3}
+    .input,.textarea,.select{background:#050505;border-color:#333;color:#f4f4f4}
+    .browser-bar,.wizard-footer,.auth-tabs,.auth-tab.active,.modal,.preview-shell{background:#000!important}
+    .modal-backdrop{background:rgba(0,0,0,.86)}.modal{border-color:#343434}
+    #domainStoreScreen .domain-search-card,#domainStoreScreen .domain-feature-grid,#domainStoreScreen>.store-footnote{display:none!important}
+    body[data-screen="domainStore"] .main-content{align-items:flex-start;padding-top:clamp(80px,16vh,150px)!important}
+    body[data-screen="domainStore"] #domainStoreScreen{width:min(820px,100%)}
+    body[data-screen="domainStore"] .subscreen-heading{padding:0}
+    body[data-screen="domainStore"] .subscreen-heading h1{font-size:clamp(32px,5vw,50px)}
+    @media(max-width:900px){.layout.workspace-mode{grid-template-columns:minmax(280px,42vw) minmax(0,1fr)}.workspace-chat-head{padding:13px}.workspace-conversation{padding:16px 12px}.layout.workspace-mode .sidebar-right{padding:9px!important}}
+    @media(max-width:680px){body[data-screen="landing"] .main-content{padding:20px 25px}.layout.workspace-mode{display:flex;flex-direction:column;height:auto;min-height:calc(100vh - 66px)}.layout.workspace-mode .main-content{height:55vh;min-height:390px;overflow:hidden;border-right:0;border-bottom:1px solid #282828}.layout.workspace-mode .sidebar-right{height:55vh;min-height:400px;padding:11px!important}.layout.workspace-mode .workspace-preview{min-height:0;height:100%}.layout.workspace-mode .preview-viewport{min-height:0}.workspace-chat-head h1{font-size:16px}.workspace-chat-head p{display:none}.sidebar{width:min(270px,88vw);transform:translateX(calc(-100% + 16px))}.app-header{padding:9px 12px}.main-nav{display:none}.header-actions{margin-left:auto}.header-actions .btn{min-height:35px}.layout:not(.workspace-mode) .main-content{padding:65px 24px 25px}}
+    @media(prefers-reduced-motion:reduce){.sidebar{transition:none}}
+
   </style>
 </head>
 <body>
@@ -449,7 +545,7 @@
       </section>
 
       <section id="domainStoreScreen" class="subscreen store-screen hidden">
-        <div class="subscreen-heading"><div class="workspace-kicker"><span class="live-dot"></span> YOUR WEBSITE ADDRESS</div><h1>Find a domain for your idea.</h1><p>Search for a name to start planning your website address. Live availability, registration pricing and checkout still need to be connected.</p></div>
+        <div class="subscreen-heading"><div class="workspace-kicker"><span class="live-dot"></span> YOUR WEBSITE ADDRESS</div><h1>Domain Store is coming soon.</h1><p>We’re preparing domain search, registration and connection tools for Weblivo. This section will be available soon.</p></div>
         <div class="domain-search-card"><div class="domain-search-icon">◎</div><div class="domain-search-input-wrap"><label for="domainSearchInput">Your domain name</label><input id="domainSearchInput" class="input" type="text" placeholder="yourbrand.com" autocomplete="off"></div><button id="domainSearchButton" class="btn btn-primary" type="button">Check domain <span class="arrow">→</span></button></div>
         <div class="domain-feature-grid"><article class="domain-feature"><span>↗</span><h3>Bring your own domain</h3><p>Already have a domain? Plan to connect it to your Weblivo website.</p><button type="button" class="text-link" id="existingDomainButton">Connect an existing domain →</button></article><article class="domain-feature"><span>✧</span><h3>Need a free option?</h3><p>Start with a supported hosting subdomain while you build your site.</p><button type="button" class="text-link" id="freeDomainButton">Explore free options →</button></article><article class="domain-feature"><span>⌁</span><h3>Not sure what to choose?</h3><p>Pick a memorable name that suits your business and is easy to share.</p><button type="button" class="text-link" id="domainHelpButton">Get domain guidance →</button></article></div>
         <div class="store-footnote"><span>ⓘ</span><p>No domain is being purchased by this preview. Live availability and current prices must be verified through a domain provider before checkout.</p></div>
@@ -620,6 +716,7 @@
       const layout = document.querySelector(".layout");
       layout.classList.toggle("workspace-mode", name === "workspace");
       workspaceActive = name === "workspace";
+      document.body.dataset.screen = name;
       document.querySelectorAll(".nav-button").forEach(btn => btn.classList.toggle("active", btn.id === (name === "landing" ? "navHome" : name === "projects" ? "yourProjectsButton" : name === "domainStore" ? "domainButton" : "")));
       document.querySelectorAll(".side-nav-item").forEach(btn => btn.classList.toggle("active", btn.id === ({landing:"",projects:"sidebarProjectsButton",workspace:"sidebarProjectsButton",builder:"sidebarProjectsButton",result:"sidebarProjectsButton",tokens:"",domainStore:"sidebarDomainButton",templates:"sidebarTemplatesButton",services:"",design:"sidebarDesignButton"}[name] || "")));
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -698,10 +795,11 @@
     }
     function activateWorkspace(prompt = "", template = false, draftId = null) {
       quickPromptForBuilder = prompt || ""; quickTemplateChosen = !!template; currentDraftId = draftId;
-      if (prompt) { $("quickPrompt").value = prompt; $("workspacePrompt").value = prompt; }
+      if (prompt) { $("quickPrompt").value = prompt; }
+      $("workspacePrompt").value = "";
       if (prompt.trim()) upsertDraft(prompt, draftId);
       const messages = $("workspaceMessages");
-      messages.innerHTML = '<div class="assistant-message"><span class="assistant-avatar">W</span><div><strong>Weblivo AI</strong><p>Hey! I’ve got your idea. Refine the brief here, then build a draft to see your website in the preview.</p></div></div>';
+      messages.innerHTML = '<div class="assistant-message"><span class="assistant-avatar">W</span><div><strong>Weblivo AI</strong><p>Your idea is saved as a draft. Keep chatting to refine the brief, or use Build website to continue to setup and generate the HTML preview.</p></div></div>';
       if (prompt.trim()) addUserMessage(prompt);
       $("workspacePreviewAddress").textContent = (prompt.trim().split(/\s+/).slice(0,4).join("-").toLowerCase().replace(/[^a-z0-9-]/g, "") || "your-website") + ".preview";
       showScreen("workspace");
@@ -710,15 +808,28 @@
     }
     function addUserMessage(text) {
       const messages = $("workspaceMessages");
-      messages.querySelectorAll(".user-message").forEach(node => node.remove());
       const bubble = document.createElement("div"); bubble.className = "user-message"; bubble.textContent = text;
       messages.appendChild(bubble); messages.scrollTop = messages.scrollHeight;
     }
+    function addAssistantMessage(text) {
+      const messages = $("workspaceMessages");
+      const item = document.createElement("div"); item.className = "assistant-message";
+      const avatar = document.createElement("span"); avatar.className = "assistant-avatar"; avatar.textContent = "W";
+      const content = document.createElement("div");
+      const name = document.createElement("strong"); name.textContent = "Weblivo AI";
+      const message = document.createElement("p"); message.textContent = text;
+      content.append(name, message); item.append(avatar, content); messages.appendChild(item); messages.scrollTop = messages.scrollHeight;
+    }
     function sendWorkspacePrompt() {
       const prompt = $("workspacePrompt").value.trim();
-      if (prompt.length < 10) { openModal("Add a little more detail", "Describe the website in at least 10 characters, then continue to the project setup.", "Edit prompt", () => $("workspacePrompt").focus()); return; }
-      quickPromptForBuilder = prompt; $("quickPrompt").value = prompt; upsertDraft(prompt); addUserMessage(prompt);
-      showAuth("signup");
+      if (!prompt) return;
+      addUserMessage(prompt);
+      quickPromptForBuilder = [quickPromptForBuilder.trim(), "Follow-up request: " + prompt].filter(Boolean).join("\n\n");
+      $("quickPrompt").value = quickPromptForBuilder;
+      upsertDraft(quickPromptForBuilder);
+      $("workspaceSaveStatus").textContent = "Draft saved locally";
+      $("workspacePrompt").value = "";
+      addAssistantMessage("Saved to your draft. Use Build website in the preview panel to continue to setup and generate the HTML draft.");
     }
     function showAuth(mode = "signup") { setAuthMode(mode); showScreen("auth"); }
     function setAuthMode(mode) {
@@ -912,11 +1023,20 @@
     document.addEventListener("keydown", event => { if (event.key === "Escape") closeModal(); });
 
     function startFromPrompt(prompt, template = false) {
-      activateWorkspace(prompt || $("quickPrompt").value.trim(), template);
+      const cleanPrompt = (prompt || $("quickPrompt").value.trim()).trim();
+      const existing = localDrafts.find(item => item.prompt === cleanPrompt);
+      activateWorkspace(cleanPrompt, template, existing ? existing.id : null);
     }
     $("quickPrompt").addEventListener("input", () => {
       const prompt = $("quickPrompt").value;
-      if (prompt.trim() && !workspaceActive) { activateWorkspace(prompt, false); $("workspacePrompt").focus(); $("workspacePrompt").setSelectionRange($("workspacePrompt").value.length, $("workspacePrompt").value.length); }
+      quickPromptForBuilder = prompt;
+      if (prompt.trim() && !workspaceActive) upsertDraft(prompt, currentDraftId);
+    });
+    $("quickPrompt").addEventListener("keydown", event => {
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        $("heroSend").click();
+      }
     });
     $("heroSend").addEventListener("click", () => {
       const prompt = $("quickPrompt").value.trim();
@@ -924,14 +1044,14 @@
       startFromPrompt(prompt, false);
     });
     $("workspacePrompt").addEventListener("input", () => {
-      quickPromptForBuilder = $("workspacePrompt").value;
-      $("quickPrompt").value = quickPromptForBuilder;
-      if (quickPromptForBuilder.trim()) { upsertDraft(quickPromptForBuilder); addUserMessage(quickPromptForBuilder); }
+      const followUp = $("workspacePrompt").value.trim();
+      if (followUp) $("workspaceSaveStatus").textContent = "Unsaved message";
+      else $("workspaceSaveStatus").textContent = "Draft saved locally";
     });
     $("workspacePrompt").addEventListener("keydown", event => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); sendWorkspacePrompt(); } });
     $("workspaceSendButton").addEventListener("click", sendWorkspacePrompt);
-    $("previewBuildButton").addEventListener("click", sendWorkspacePrompt);
-    $("refreshWorkspacePreview").addEventListener("click", () => openModal("Preview is waiting for your website", "Your prompt is saved as a draft in this browser. Continue to project setup and generate the first HTML draft to see the actual site preview.", "Continue", sendWorkspacePrompt));
+    $("previewBuildButton").addEventListener("click", startBuilder);
+    $("refreshWorkspacePreview").addEventListener("click", () => { const frame = $("workspacePreviewViewport"); frame.scrollTop = 0; openModal("Preview is ready for your next step", "Your brief is saved as a local draft. Choose Build website to open the setup steps and generate the first HTML preview.", "Continue", startBuilder); });
     $("workspaceUploadButton").addEventListener("click", () => { $("quickReferenceImage").click(); });
     $("startBuildingButton")?.addEventListener("click", () => showAuth("signup"));
     $("headerStart").addEventListener("click", () => showAuth("signup"));
@@ -948,6 +1068,9 @@
     document.querySelectorAll("[data-prompt]").forEach(button => button.addEventListener("click", () => startFromPrompt(button.dataset.prompt, false)));
     $("newChatButton").addEventListener("click", () => { quickPromptForBuilder = ""; quickTemplateChosen = false; selectedImageName = ""; currentDraftId = null; $("quickPrompt").value = ""; $("workspacePrompt").value = ""; $("quickImageInfo").textContent = ""; showScreen("landing"); $("quickPrompt").focus(); });
     $("mobileMenuButton").addEventListener("click", () => $("leftSidebar").classList.toggle("mobile-open"));
+    $("leftSidebar").addEventListener("click", event => {
+      if (window.matchMedia("(hover: none)").matches && event.target === $("leftSidebar")) $("leftSidebar").classList.toggle("mobile-open");
+    });
     document.addEventListener("keydown", event => { if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") { event.preventDefault(); currentDraftId = null; quickPromptForBuilder = ""; $("quickPrompt").value = ""; showScreen("landing"); $("quickPrompt").focus(); } });
     $("closeRecommendations").addEventListener("click", () => { document.querySelector(".sidebar-right .right-card").classList.add("hidden"); });
     $("sidebarProjectsButton").addEventListener("click", () => { renderProjectDashboard("all"); showScreen("projects"); });
