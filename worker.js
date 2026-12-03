@@ -1,4 +1,5 @@
-const MODEL = "openai/gpt-oss-120b";
+const MODEL = "mimo-v2.6-pro";
+const MIMO_API_URL = "https://api.xiaomimimo.com/v1/chat/completions";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -30,21 +31,20 @@ async function readJSON(request) {
   }
 }
 
-async function callGroq(env, messages, maxCompletionTokens) {
+async function callMiMo(env, messages, maxCompletionTokens) {
   const response = await fetch(
-    "https://api.groq.com/openai/v1/chat/completions",
+    MIMO_API_URL,
     {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${env.GROQ_API_KEY}`,
+        "api-key": env.MIMO_API_KEY,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
         model: MODEL,
         messages,
         max_completion_tokens: maxCompletionTokens,
-        reasoning_effort: "low",
-        reasoning_format: "hidden",
+        thinking: { type: "enabled" },
         stream: false,
       }),
     }
@@ -67,26 +67,26 @@ async function callGroq(env, messages, maxCompletionTokens) {
     );
 
     console.error(
-      "Groq API request failed",
+      "MiMo API request failed",
       response.status,
       providerMessage || "No provider message"
     );
 
     if (response.status === 401 || response.status === 403) {
       throw new Error(
-        "Groq rejected the API key or model access. Check GROQ_API_KEY and model availability."
+        "MiMo rejected the API key or model access. Check the MIMO_API_KEY secret and confirm it is a pay-as-you-go API key."
       );
     }
 
     if (response.status === 429) {
       throw new Error(
-        "Groq rate limit or usage limit reached. Please wait and try again."
+        "MiMo rate limit or usage quota reached. Please wait and try again."
       );
     }
 
     if (response.status === 400) {
       throw new Error(
-        `Groq rejected the request. Check model settings. ${providerMessage}`.trim()
+        `MiMo rejected the request. Check model settings. ${providerMessage}`.trim()
       );
     }
 
@@ -169,11 +169,11 @@ export default {
       );
     }
 
-    if (!env.GROQ_API_KEY) {
+    if (!env.MIMO_API_KEY) {
       return jsonResponse(
         {
           error:
-            "GROQ_API_KEY secret is not configured in Cloudflare Worker settings.",
+            "MIMO_API_KEY secret is not configured in Cloudflare Worker settings.",
         },
         500
       );
@@ -243,7 +243,7 @@ Current website brief (customer data):
 ${projectBrief}`
           : CHAT_SYSTEM_PROMPT;
 
-        const reply = await callGroq(
+        const reply = await callMiMo(
           env,
           [
             { role: "system", content: system },
@@ -296,7 +296,7 @@ ${projectBrief}`
         );
       }
 
-      let html = await callGroq(
+      let html = await callMiMo(
         env,
         [
           {
@@ -310,7 +310,7 @@ ${projectBrief}`
               JSON.stringify(requirements, null, 2),
           },
         ],
-        6000
+        12000
       );
 
       // Remove accidental Markdown code fences.
@@ -325,7 +325,7 @@ ${projectBrief}`
         !/<body[\s>]/i.test(html)
       ) {
         console.error(
-          "Groq returned an incomplete HTML document."
+          "MiMo returned an incomplete HTML document."
         );
 
         return jsonResponse(
